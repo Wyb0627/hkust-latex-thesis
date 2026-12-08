@@ -3,17 +3,17 @@
 
 \section{Conclusion}
 \label{sec:conclusion:findings}
-In this thesis, we investigated how explicit knowledge structures support language-model prediction and reasoning. Our research progressed from enrichment with an existing knowledge graph to graph construction from task data and retrieval without model fine-tuning. We further studied answers requiring connected textual facts or relationships distributed across text and images.
+We investigated how explicit knowledge structures support model prediction and reasoning, progressing from existing knowledge graph (KG) descriptions to task-related relationships for candidate-label retrieval. We then broadened retrieval to the connected facts and source context needed for generated answers, and studied query-specific structures for multimodal reasoning.
 
 We first proposed KGLink to enrich column representations with external graph descriptions. Cross-column filtering selects relevant descriptions, and contextual type-representation training learns their correspondence to annotation labels. The trained encoder also predicts from table values when KG evidence is unavailable.
 
-To remove the dependence on existing knowledge graphs and model fine-tuning, we proposed GORAG for dynamic few-shot classification. GORAG constructs a keyword--label graph from task data and retrieves candidate classes for a large language model. Online insertion incorporates newly observed vocabulary without updating model parameters. Experiments show the benefit of connected retrieval and online updates as labels accumulate.
+To organize relationships specific to a task, we proposed GORAG for dynamic few-shot classification. GORAG constructs a keyword--label graph from task data and retrieves candidate classes for a large language model (LLM). Online insertion connects newly observed vocabulary to labels for subsequent retrieval. Experiments show the benefit of connected retrieval and online updates as labels accumulate.
 
-We then extended task-driven retrieval to the connected facts needed for question answering and generation. AGRAG constructs a graph from a text corpus and selects connected facts using query-dependent node influence and semantic edge costs. Expanding the initial tree supplies additional answer components, while hybrid passages retain context beyond the selected graph. The ablations show how these evidence channels contribute to information coverage and answer faithfulness.
+We then extended task-driven retrieval to the connected facts needed for question answering (QA) and generation. AGRAG constructs a graph from a text corpus and selects connected facts using query-dependent node influence and semantic edge costs. Expanding the initial tree supplies additional answer components, while hybrid passages retain context beyond the selected graph. The ablations show how these evidence channels contribute to information coverage and answer faithfulness.
 
 To support answers that combine text and image evidence, we proposed MGRAG to construct query-specific graphs and match requested relations to semantic paths. Graph-aware recomputation extends the use of structure to context processing. The experiments relate answer quality to query-aware extraction and matching, and measure cache reuse quality and cost.
 
-Our hyper-relational knowledge-graph study examined how graph transformations preserve fact information. Qualifier capture and graph reception explain how the representation and the model jointly determine which relationships remain available for prediction.
+Our hyper-relational KG study examined how graph transformations preserve fact information. Qualifier capture and graph reception explain how the representation and the model jointly determine which relationships remain available for prediction.
 
 \section{Future Directions}
 \label{sec:conclusion:future}

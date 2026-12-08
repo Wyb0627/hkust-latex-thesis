@@ -1,6 +1,6 @@
 {
-  "pdf_sha256": "11951828b2f94db09b2b8ceefb5c0b61c3bb30ab4a388a20b86ecec2ac556d82",
-  "pages": 125,
+  "pdf_sha256": "6990eb3957aec7bd4ef3b99b1de276a0026b2a508ad9c5a76fb21ebd6713cf23",
+  "pages": 128,
   "encrypted": false,
   "page_labels": [
     "i",
@@ -127,7 +127,10 @@
     "108",
     "109",
     "110",
-    "111"
+    "111",
+    "112",
+    "113",
+    "114"
   ],
   "outline": [
     {
@@ -397,8 +400,8 @@
     {
       "level": 2,
       "title": "3.4.2 Contextual Type Representation Learning",
-      "physical_page": 43,
-      "label": "29"
+      "physical_page": 44,
+      "label": "30"
     },
     {
       "level": 2,
@@ -409,20 +412,20 @@
     {
       "level": 1,
       "title": "3.5 Computational Structure",
-      "physical_page": 45,
-      "label": "31"
+      "physical_page": 46,
+      "label": "32"
     },
     {
       "level": 1,
       "title": "3.6 Experimental Evaluation",
-      "physical_page": 46,
-      "label": "32"
+      "physical_page": 47,
+      "label": "33"
     },
     {
       "level": 2,
       "title": "3.6.1 Datasets and Protocol",
-      "physical_page": 46,
-      "label": "32"
+      "physical_page": 47,
+      "label": "33"
     },
     {
       "level": 2,
@@ -439,8 +442,8 @@
     {
       "level": 2,
       "title": "3.6.4 Annotation without Retrieved Knowledge",
-      "physical_page": 48,
-      "label": "34"
+      "physical_page": 49,
+      "label": "35"
     },
     {
       "level": 2,
@@ -451,14 +454,14 @@
     {
       "level": 2,
       "title": "3.6.6 Row Selection and Input Budgets",
-      "physical_page": 49,
-      "label": "35"
+      "physical_page": 50,
+      "label": "36"
     },
     {
       "level": 2,
       "title": "3.6.7 Runtime in the Evaluated Configuration",
-      "physical_page": 50,
-      "label": "36"
+      "physical_page": 51,
+      "label": "37"
     },
     {
       "level": 1,
@@ -469,140 +472,140 @@
     {
       "level": 0,
       "title": "4 Adaptive Graph Retrieval for Dynamic Classification with GORAG",
-      "physical_page": 52,
-      "label": "38"
-    },
-    {
-      "level": 1,
-      "title": "4.1 Dynamic Few-shot Classification",
-      "physical_page": 52,
-      "label": "38"
-    },
-    {
-      "level": 2,
-      "title": "4.1.1 Rounds and information availability",
       "physical_page": 53,
       "label": "39"
     },
     {
       "level": 1,
-      "title": "4.2 Weighted Graph Indexing",
+      "title": "4.1 Dynamic Few-shot Classification",
+      "physical_page": 53,
+      "label": "39"
+    },
+    {
+      "level": 2,
+      "title": "4.1.1 Rounds and information availability",
       "physical_page": 54,
       "label": "40"
     },
     {
-      "level": 2,
-      "title": "4.2.1 Keyword extraction and correlation scores",
+      "level": 1,
+      "title": "4.2 Weighted Graph Indexing",
       "physical_page": 55,
       "label": "41"
+    },
+    {
+      "level": 2,
+      "title": "4.2.1 Keyword extraction and correlation scores",
+      "physical_page": 56,
+      "label": "42"
     },
     {
       "level": 2,
       "title": "4.2.2 Keyword–label edge costs",
-      "physical_page": 55,
-      "label": "41"
+      "physical_page": 56,
+      "label": "42"
     },
     {
       "level": 2,
       "title": "4.2.3 Merging label rounds",
-      "physical_page": 56,
-      "label": "42"
+      "physical_page": 57,
+      "label": "43"
     },
     {
       "level": 1,
       "title": "4.3 Adaptive Candidate Label Retrieval",
-      "physical_page": 56,
-      "label": "42"
+      "physical_page": 57,
+      "label": "43"
     },
     {
       "level": 2,
       "title": "4.3.1 Tree and auxiliary-graph operations",
-      "physical_page": 57,
-      "label": "43"
+      "physical_page": 58,
+      "label": "44"
     },
     {
       "level": 1,
       "title": "4.4 Classification and Online Indexing",
-      "physical_page": 57,
-      "label": "43"
+      "physical_page": 58,
+      "label": "44"
     },
     {
       "level": 2,
       "title": "4.4.1 Computational organization",
-      "physical_page": 58,
-      "label": "44"
-    },
-    {
-      "level": 1,
-      "title": "4.5 Experimental Design",
-      "physical_page": 58,
-      "label": "44"
-    },
-    {
-      "level": 2,
-      "title": "4.5.1 Compared methods and controls",
       "physical_page": 59,
       "label": "45"
     },
     {
       "level": 1,
-      "title": "4.6 Classification Results",
+      "title": "4.5 Experimental Design",
       "physical_page": 60,
       "label": "46"
     },
     {
-      "level": 1,
-      "title": "4.7 Ablations and Resource Use",
-      "physical_page": 62,
-      "label": "48"
+      "level": 2,
+      "title": "4.5.1 Compared methods and controls",
+      "physical_page": 61,
+      "label": "47"
     },
     {
-      "level": 2,
-      "title": "4.7.1 Prompt tokens and graph growth",
+      "level": 1,
+      "title": "4.6 Classification Results",
+      "physical_page": 61,
+      "label": "47"
+    },
+    {
+      "level": 1,
+      "title": "4.7 Ablations and Resource Use",
       "physical_page": 63,
       "label": "49"
     },
     {
-      "level": 1,
-      "title": "4.8 Zero-shot and Round Generalization",
+      "level": 2,
+      "title": "4.7.1 Prompt tokens and graph growth",
       "physical_page": 64,
       "label": "50"
     },
     {
-      "level": 2,
-      "title": "4.8.1 A retrieved classification case",
+      "level": 1,
+      "title": "4.8 Zero-shot and Round Generalization",
       "physical_page": 65,
       "label": "51"
+    },
+    {
+      "level": 2,
+      "title": "4.8.1 A retrieved classification case",
+      "physical_page": 66,
+      "label": "52"
     },
     {
       "level": 1,
       "title": "4.9 Discussion and Chapter Summary",
-      "physical_page": 65,
-      "label": "51"
+      "physical_page": 66,
+      "label": "52"
     },
     {
       "level": 0,
       "title": "5 Connected Evidence Selection for Language Models with AGRAG",
-      "physical_page": 67,
-      "label": "53"
+      "physical_page": 68,
+      "label": "54"
     },
     {
       "level": 1,
       "title": "5.1 Research Problem and Evidence Requirements",
-      "physical_page": 67,
-      "label": "53"
+      "physical_page": 68,
+      "label": "54"
     },
     {
       "level": 1,
       "title": "5.2 Framework and Graph Construction",
-      "physical_page": 68,
-      "label": "54"
+      "physical_page": 69,
+      "label": "55"
     },
     {
       "level": 2,
       "title": "5.2.1 The three-stage pipeline",
-      "physical_page": 68,
-      "label": "54"
+      "physical_page": 69,
+      "label": "55"
     },
     {
       "level": 2,
@@ -613,362 +616,362 @@
     {
       "level": 2,
       "title": "5.2.3 Relations, passage nodes, and synonyms",
-      "physical_page": 70,
-      "label": "56"
-    },
-    {
-      "level": 1,
-      "title": "5.3 Query Mapping and Influence-aware Retrieval",
-      "physical_page": 70,
-      "label": "56"
-    },
-    {
-      "level": 2,
-      "title": "5.3.1 Mapping a query to triple facts",
-      "physical_page": 70,
-      "label": "56"
-    },
-    {
-      "level": 2,
-      "title": "5.3.2 Node influence and edge costs",
       "physical_page": 71,
       "label": "57"
     },
     {
       "level": 1,
-      "title": "5.4 MCMI Formulation and Evidence Expansion",
+      "title": "5.3 Query Mapping and Influence-aware Retrieval",
+      "physical_page": 71,
+      "label": "57"
+    },
+    {
+      "level": 2,
+      "title": "5.3.1 Mapping a query to triple facts",
+      "physical_page": 71,
+      "label": "57"
+    },
+    {
+      "level": 2,
+      "title": "5.3.2 Node influence and edge costs",
       "physical_page": 72,
       "label": "58"
     },
     {
-      "level": 2,
-      "title": "5.4.1 The original connected-evidence example",
+      "level": 1,
+      "title": "5.4 MCMI Formulation and Evidence Expansion",
       "physical_page": 73,
       "label": "59"
     },
     {
-      "level": 1,
-      "title": "5.5 Hybrid Retrieval and Generation",
+      "level": 2,
+      "title": "5.4.1 The original connected-evidence example",
       "physical_page": 74,
       "label": "60"
+    },
+    {
+      "level": 1,
+      "title": "5.5 Hybrid Retrieval and Generation",
+      "physical_page": 75,
+      "label": "61"
     },
     {
       "level": 1,
       "title": "5.6 Computational Properties",
-      "physical_page": 74,
-      "label": "60"
-    },
-    {
-      "level": 1,
-      "title": "5.7 Experimental Evaluation",
-      "physical_page": 75,
-      "label": "61"
-    },
-    {
-      "level": 2,
-      "title": "5.7.1 Tasks, corpora, and model settings",
-      "physical_page": 75,
-      "label": "61"
-    },
-    {
-      "level": 2,
-      "title": "5.7.2 Metric interpretation",
       "physical_page": 76,
       "label": "62"
     },
     {
+      "level": 1,
+      "title": "5.7 Experimental Evaluation",
+      "physical_page": 77,
+      "label": "63"
+    },
+    {
+      "level": 2,
+      "title": "5.7.1 Tasks, corpora, and model settings",
+      "physical_page": 77,
+      "label": "63"
+    },
+    {
+      "level": 2,
+      "title": "5.7.2 Metric interpretation",
+      "physical_page": 77,
+      "label": "63"
+    },
+    {
       "level": 2,
       "title": "5.7.3 Answer quality across tasks",
-      "physical_page": 79,
-      "label": "65"
+      "physical_page": 78,
+      "label": "64"
     },
     {
       "level": 2,
       "title": "5.7.4 Indexing and querying costs",
-      "physical_page": 80,
-      "label": "66"
+      "physical_page": 81,
+      "label": "67"
     },
     {
       "level": 2,
       "title": "5.7.5 Component ablations",
-      "physical_page": 83,
-      "label": "69"
+      "physical_page": 84,
+      "label": "70"
     },
     {
       "level": 2,
       "title": "5.7.6 Additional resource setting and parameter study",
-      "physical_page": 83,
-      "label": "69"
+      "physical_page": 85,
+      "label": "71"
     },
     {
       "level": 1,
       "title": "5.8 Discussion and Chapter Summary",
-      "physical_page": 86,
-      "label": "72"
+      "physical_page": 87,
+      "label": "73"
     },
     {
       "level": 0,
       "title": "6 Semantic Graph Matching for Multimodal Reasoning with MGRAG",
-      "physical_page": 87,
-      "label": "73"
-    },
-    {
-      "level": 1,
-      "title": "6.1 Multimodal Evidence and Query Requirements",
-      "physical_page": 87,
-      "label": "73"
-    },
-    {
-      "level": 1,
-      "title": "6.2 Framework and Evidence Representations",
-      "physical_page": 88,
-      "label": "74"
-    },
-    {
-      "level": 1,
-      "title": "6.3 Coarse-grained Ranking",
       "physical_page": 89,
       "label": "75"
     },
     {
       "level": 1,
-      "title": "6.4 Query-aware Graph Construction",
+      "title": "6.1 Multimodal Evidence and Query Requirements",
+      "physical_page": 89,
+      "label": "75"
+    },
+    {
+      "level": 1,
+      "title": "6.2 Framework and Evidence Representations",
       "physical_page": 90,
       "label": "76"
     },
     {
-      "level": 2,
-      "title": "6.4.1 Representing the query",
-      "physical_page": 90,
-      "label": "76"
-    },
-    {
-      "level": 2,
-      "title": "6.4.2 Extracting facts from ranked chunks",
+      "level": 1,
+      "title": "6.3 Coarse-grained Ranking",
       "physical_page": 91,
       "label": "77"
     },
     {
-      "level": 2,
-      "title": "6.4.3 Matching as a stopping decision",
-      "physical_page": 92,
-      "label": "78"
-    },
-    {
       "level": 1,
-      "title": "6.5 Path-based Semantic Subgraph Matching",
+      "title": "6.4 Query-aware Graph Construction",
       "physical_page": 92,
       "label": "78"
     },
     {
       "level": 2,
-      "title": "6.5.1 From edges to paths",
+      "title": "6.4.1 Representing the query",
       "physical_page": 92,
       "label": "78"
     },
     {
       "level": 2,
-      "title": "6.5.2 Anchor selection and candidate mappings",
+      "title": "6.4.2 Extracting facts from ranked chunks",
       "physical_page": 93,
       "label": "79"
     },
     {
       "level": 2,
-      "title": "6.5.3 Greedy semantic path growth",
+      "title": "6.4.3 Matching as a stopping decision",
       "physical_page": 94,
       "label": "80"
     },
     {
+      "level": 1,
+      "title": "6.5 Path-based Semantic Subgraph Matching",
+      "physical_page": 95,
+      "label": "81"
+    },
+    {
+      "level": 2,
+      "title": "6.5.1 From edges to paths",
+      "physical_page": 95,
+      "label": "81"
+    },
+    {
+      "level": 2,
+      "title": "6.5.2 Anchor selection and candidate mappings",
+      "physical_page": 96,
+      "label": "82"
+    },
+    {
+      "level": 2,
+      "title": "6.5.3 Greedy semantic path growth",
+      "physical_page": 96,
+      "label": "82"
+    },
+    {
       "level": 2,
       "title": "6.5.4 Published algorithmic properties",
-      "physical_page": 95,
-      "label": "81"
-    },
-    {
-      "level": 2,
-      "title": "6.5.5 Serializing selected evidence",
-      "physical_page": 95,
-      "label": "81"
-    },
-    {
-      "level": 1,
-      "title": "6.6 Graph-aware KV Recomputation",
-      "physical_page": 96,
-      "label": "82"
-    },
-    {
-      "level": 2,
-      "title": "6.6.1 Reuse and selective updates",
-      "physical_page": 96,
-      "label": "82"
-    },
-    {
-      "level": 2,
-      "title": "6.6.2 Topological features of facts",
-      "physical_page": 96,
-      "label": "82"
-    },
-    {
-      "level": 2,
-      "title": "6.6.3 Combined recomputation score",
       "physical_page": 97,
       "label": "83"
     },
     {
-      "level": 1,
-      "title": "6.7 Computational Cost",
+      "level": 2,
+      "title": "6.5.5 Serializing selected evidence",
       "physical_page": 98,
       "label": "84"
+    },
+    {
+      "level": 1,
+      "title": "6.6 Graph-aware KV Recomputation",
+      "physical_page": 98,
+      "label": "84"
+    },
+    {
+      "level": 2,
+      "title": "6.6.1 Reuse and selective updates",
+      "physical_page": 98,
+      "label": "84"
+    },
+    {
+      "level": 2,
+      "title": "6.6.2 Topological features of facts",
+      "physical_page": 99,
+      "label": "85"
+    },
+    {
+      "level": 2,
+      "title": "6.6.3 Combined recomputation score",
+      "physical_page": 100,
+      "label": "86"
+    },
+    {
+      "level": 1,
+      "title": "6.7 Computational Cost",
+      "physical_page": 100,
+      "label": "86"
     },
     {
       "level": 1,
       "title": "6.8 Experimental Protocol",
-      "physical_page": 98,
-      "label": "84"
-    },
-    {
-      "level": 1,
-      "title": "6.9 Answer Quality and Structural Retrieval",
-      "physical_page": 99,
-      "label": "85"
-    },
-    {
-      "level": 2,
-      "title": "6.9.1 Complete-system comparisons",
-      "physical_page": 99,
-      "label": "85"
-    },
-    {
-      "level": 2,
-      "title": "6.9.2 Construction and matching substitutions",
       "physical_page": 101,
       "label": "87"
     },
     {
+      "level": 1,
+      "title": "6.9 Answer Quality and Structural Retrieval",
+      "physical_page": 102,
+      "label": "88"
+    },
+    {
       "level": 2,
-      "title": "6.9.3 Queries requiring multiple hops",
+      "title": "6.9.1 Complete-system comparisons",
+      "physical_page": 102,
+      "label": "88"
+    },
+    {
+      "level": 2,
+      "title": "6.9.2 Construction and matching substitutions",
       "physical_page": 104,
       "label": "90"
     },
     {
+      "level": 2,
+      "title": "6.9.3 Queries requiring multiple hops",
+      "physical_page": 107,
+      "label": "93"
+    },
+    {
       "level": 1,
       "title": "6.10 Cache Quality and End-to-end Costs",
-      "physical_page": 105,
-      "label": "91"
-    },
-    {
-      "level": 1,
-      "title": "6.11 Ablations and Parameter Sensitivity",
-      "physical_page": 107,
-      "label": "93"
-    },
-    {
-      "level": 2,
-      "title": "6.11.1 Component ablations",
-      "physical_page": 107,
-      "label": "93"
-    },
-    {
-      "level": 2,
-      "title": "6.11.2 Adding components to other pipelines",
-      "physical_page": 107,
-      "label": "93"
-    },
-    {
-      "level": 2,
-      "title": "6.11.3 Matching threshold and path length",
       "physical_page": 108,
       "label": "94"
     },
     {
       "level": 1,
-      "title": "6.12 Discussion and Chapter Summary",
-      "physical_page": 109,
-      "label": "95"
-    },
-    {
-      "level": 0,
-      "title": "7 Discussion",
+      "title": "6.11 Ablations and Parameter Sensitivity",
       "physical_page": 110,
       "label": "96"
     },
     {
-      "level": 1,
-      "title": "7.1 From Knowledge Enrichment to Task-driven Retrieval",
+      "level": 2,
+      "title": "6.11.1 Component ablations",
       "physical_page": 110,
       "label": "96"
     },
     {
-      "level": 1,
-      "title": "7.2 Static, Online, and Query-dependent Structures",
+      "level": 2,
+      "title": "6.11.2 Adding components to other pipelines",
+      "physical_page": 110,
+      "label": "96"
+    },
+    {
+      "level": 2,
+      "title": "6.11.3 Matching threshold and path length",
       "physical_page": 111,
       "label": "97"
     },
     {
       "level": 1,
-      "title": "7.3 Evidence Quality and Computational Cost",
+      "title": "6.12 Discussion and Chapter Summary",
       "physical_page": 112,
       "label": "98"
     },
     {
-      "level": 1,
-      "title": "7.4 Information Preservation and Semantic Granularity",
+      "level": 0,
+      "title": "7 Discussion",
       "physical_page": 113,
       "label": "99"
     },
     {
       "level": 1,
-      "title": "7.5 Error Propagation Across Structural Decisions",
+      "title": "7.1 From Knowledge Enrichment to Task-driven Retrieval",
+      "physical_page": 113,
+      "label": "99"
+    },
+    {
+      "level": 1,
+      "title": "7.2 Static, Online, and Query-dependent Structures",
       "physical_page": 114,
       "label": "100"
+    },
+    {
+      "level": 1,
+      "title": "7.3 Evidence Quality and Computational Cost",
+      "physical_page": 115,
+      "label": "101"
+    },
+    {
+      "level": 1,
+      "title": "7.4 Information Preservation and Semantic Granularity",
+      "physical_page": 116,
+      "label": "102"
+    },
+    {
+      "level": 1,
+      "title": "7.5 Error Propagation Across Structural Decisions",
+      "physical_page": 117,
+      "label": "103"
     },
     {
       "level": 1,
       "title": "7.6 Limitations and Open Questions",
-      "physical_page": 114,
-      "label": "100"
+      "physical_page": 117,
+      "label": "103"
     },
     {
       "level": 0,
       "title": "8 Conclusion and Future Directions",
-      "physical_page": 115,
-      "label": "101"
+      "physical_page": 118,
+      "label": "104"
     },
     {
       "level": 1,
       "title": "8.1 Conclusion",
-      "physical_page": 115,
-      "label": "101"
+      "physical_page": 118,
+      "label": "104"
     },
     {
       "level": 1,
       "title": "8.2 Future Directions",
-      "physical_page": 116,
-      "label": "102"
+      "physical_page": 119,
+      "label": "105"
     },
     {
       "level": 2,
       "title": "8.2.1 Feedback for structure maintenance",
-      "physical_page": 116,
-      "label": "102"
+      "physical_page": 119,
+      "label": "105"
     },
     {
       "level": 2,
       "title": "8.2.2 Multimodal structure and provenance",
-      "physical_page": 116,
-      "label": "102"
+      "physical_page": 119,
+      "label": "105"
     },
     {
       "level": 2,
       "title": "8.2.3 Joint retrieval and context computation",
-      "physical_page": 116,
-      "label": "102"
+      "physical_page": 119,
+      "label": "105"
     },
     {
       "level": 0,
       "title": "References",
-      "physical_page": 117,
-      "label": "103"
+      "physical_page": 120,
+      "label": "106"
     }
   ],
   "page_map": [
@@ -1005,7 +1008,7 @@
       ],
       "figures": [],
       "tables": [],
-      "text_length": 1734,
+      "text_length": 2095,
       "rotation": 0
     },
     {
@@ -1106,10 +1109,10 @@
         841.89
       ],
       "first_lines": [
-        "5.2.1 Thethree-stagepipeline 54",
+        "5.2.1 Thethree-stagepipeline 55",
         "5.2.2 Chunkingandstatisticalentityextraction 55",
-        "5.2.3 Relations,passagenodes,andsynonyms 56",
-        "5.3 QueryMappingandInfluence-awareRetrieval 56"
+        "5.2.3 Relations,passagenodes,andsynonyms 57",
+        "5.3 QueryMappingandInfluence-awareRetrieval 57"
       ],
       "figures": [],
       "tables": [],
@@ -1124,14 +1127,14 @@
         841.89
       ],
       "first_lines": [
-        "6.12DiscussionandChapterSummary 95",
-        "Chapter7 Discussion 96",
-        "7.1 FromKnowledgeEnrichmenttoTask-drivenRetrieval 96",
-        "7.2 Static,Online,andQuery-dependentStructures 97"
+        "6.12DiscussionandChapterSummary 98",
+        "Chapter7 Discussion 99",
+        "7.1 FromKnowledgeEnrichmenttoTask-drivenRetrieval 99",
+        "7.2 Static,Online,andQuery-dependentStructures 100"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 578,
+      "text_length": 581,
       "rotation": 0
     },
     {
@@ -1162,7 +1165,7 @@
       "first_lines": [
         "Figure5.1 TheAGRAGpipeline. Theoriginalfigureseparatescorpuspreparation,",
         "query-conditioned graph retrieval, and hybrid passage retrieval. Repro-",
-        "ducedfromFigure1ofthesourcepaper[15]. 54",
+        "ducedfromFigure1ofthesourcepaper[15]. 56",
         "Figure5.2 The original AGRAG evidence-expansion example. Red triples are"
       ],
       "figures": [],
@@ -1179,13 +1182,13 @@
       ],
       "first_lines": [
         "LIST OF TABLES",
-        "Table1.1 Researchquestions,structuraloperations,andevaluations. 6",
+        "Table1.1 Researchquestions,structuraloperations,andevaluations. 7",
         "Table1.2 Publicationsincorporatedintothethesis. Thehyper-relationalstudypro-",
         "videsaseparatebackgroundsection;thefourotherstudiesformthecore"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2343,
+      "text_length": 2323,
       "rotation": 0
     },
     {
@@ -1196,14 +1199,14 @@
         841.89
       ],
       "first_lines": [
-        "Table4.9 TokencostonIFS-Reldatasetwith1-shotsetting. 49",
-        "Table4.10 0-shot experiments for GORAG and RAG baselines on IFS-Rel dataset",
-        "under0-shotsetting. 50",
-        "Table5.1 Creative generation with Qwen2.5-14B-Instruct. Results from the"
+        "Table4.7 IFS-Rel classification accuracy with 10 support examples per label.",
+        "GPT-4o is the RAG backbone. Values and emphasis reproduce the",
+        "correspondingcolumnsofGORAG’smaintable. 49",
+        "Table4.8 AblationexperimentsonWOSforGORAG’svariants. 49"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2329,
+      "text_length": 2567,
       "rotation": 0
     },
     {
@@ -1221,7 +1224,7 @@
       ],
       "figures": [],
       "tables": [],
-      "text_length": 1946,
+      "text_length": 1988,
       "rotation": 0
     },
     {
@@ -1250,14 +1253,14 @@
         841.89
       ],
       "first_lines": [
-        "prompting shows that a language model can adapt its predictions through input examples [11],",
-        "while meta-learning studies adaptation from limited supervision [12]. These approaches moti-",
-        "vateustoexploreusingalargelanguagemodel’ssemanticcapabilitieswithagraphconstructed",
-        "from task data. To support this setting, we propose GORAG for dynamic few-shot text classifi-"
+        "observedvocabulary. Few-shotpromptingshowshowinputexamplescanguidethepredictions",
+        "of a large language model (LLM) [11], while meta-learning studies how limited task examples",
+        "support adaptation [12]. We investigate how explicit relationships organize these examples for",
+        "retrieval. Tothis end, wepropose GORAGto construct weightedkeyword–labelrelations from"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2707,
+      "text_length": 2809,
       "rotation": 0
     },
     {
@@ -1271,11 +1274,11 @@
         "1.2 Research Scope and Structural Augmentation",
         "1.2.1 Evidence, structure, and model roles",
         "Structuralaugmentationusesexplicitrelationshipsamongentities,types,keywords,labels,pas-",
-        "sages, or query components. We study knowledge-graph edges, keyword–label associations,"
+        "sages, or query components. We study KG edges, keyword–label associations, passage links,"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2165,
+      "text_length": 2179,
       "rotation": 0
     },
     {
@@ -1286,14 +1289,14 @@
         841.89
       ],
       "first_lines": [
+        "develops FormerGNN to combine them. The background chapter presents this study to explain",
+        "howrepresentationchoicesaffecttherelationshipsavailabletodownstreammodels.",
         "1.3 Research Questions",
-        "1.3.1 RQ1: External knowledge for table understanding",
-        "Thefirstresearchquestionaskshowgraph-derivedinformationandapre-trainedlanguagemodel",
-        "canbecombinedwhenatablelacksinformativecontextandthegraph’stypevocabularydiffers"
+        "1.3.1 RQ1: External knowledge for table understanding"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2409,
+      "text_length": 2332,
       "rotation": 0
     },
     {
@@ -1304,14 +1307,14 @@
         841.89
       ],
       "first_lines": [
-        "1.3.3 RQ3: Connected evidence for textual generation",
-        "Thethirdquestionextendstask-relatedgraphretrievalfromcandidatelabelstothefactsneeded",
-        "for an answer. It asks how to select connected textual evidence with suﬀicient information to",
-        "support question answering and generation. The input is a text corpus and a query whose an-"
+        "tions. Chapter 4 describes the round and shot settings, the retrieval construction, and the CAD,",
+        "WOS,andIFS-Relresults. Thechapteralsoexaminesthecostofindexingandretrievalandthe",
+        "effectoftheproposedcomponents.",
+        "1.3.3 RQ3: Connected evidence for textual generation"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2429,
+      "text_length": 2351,
       "rotation": 0
     },
     {
@@ -1322,14 +1325,14 @@
         841.89
       ],
       "first_lines": [
-        "awaregraphconstruction,andpath-basedsemanticsubgraphmatching. Itthencombinesquery",
-        "attention,graph-sequenceattention,andgraphtopologicalfeaturestoscoretokensforselective",
-        "KV recomputation. Chapter 6 reports QA results on MMQA and six MRAMG subsets, com-",
-        "parisonsofmatchingmethods,componentablations,andcachequality–costmeasurements."
+        "constructionofthegraphandthematchingoperationquery-dependent. Onceselectedevidence",
+        "enters the generator, tokens associated with connected events supply information about which",
+        "computationstorefresh.",
+        "MGRAG answers the question through caption-based coarse ranking, incremental query-"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2073,
+      "text_length": 2283,
       "rotation": 0
     },
     {
@@ -1340,17 +1343,17 @@
         841.89
       ],
       "first_lines": [
-        "Table 1.2: Publications incorporated into the thesis. The hyper-relational study provides a sep-",
-        "aratebackgroundsection;thefourotherstudiesformthecoreresearchchapters.",
-        "Publication Venue Thesislocation",
-        "KGLink[9] ICDE2024 Chapter3"
+        "Table1.1: Researchquestions,structuraloperations,andevaluations.",
+        "RQ Structuraloperation Methodlocation Publishedevaluation",
+        "RQ1 KG-derivedcandidate Chapter3,graphprocessing SemTabandVizNet",
+        "typesandfeatures andmodelintegration annotation,ablations,"
       ],
       "figures": [],
       "tables": [
         "Table 1.2: Publications incorporated into the thesis. The hyper-relational study provides a sep-",
         "Table 1.2 records their roles in the thesis. Each"
       ],
-      "text_length": 2345,
+      "text_length": 2200,
       "rotation": 0
     },
     {
@@ -1361,14 +1364,14 @@
         841.89
       ],
       "first_lines": [
+        "and6extendthisdirectiontoconnectedtextualevidenceandquery-awaremultimodalmatching,",
+        "respectively.",
         "Chapter 7 compares the points at which structure enters these pipelines. It examines static",
-        "andquery-dependentevidence,therelationshipbetweenqualityandcomputationalcost,andthe",
-        "conditions affecting interpretation. Chapter 8 returns to the research questions and identifies",
-        "directionsforfuturework."
+        "andquery-dependentevidence,therelationshipbetweenqualityandcomputationalcost,andthe"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 298,
+      "text_length": 395,
       "rotation": 0
     },
     {
@@ -1381,12 +1384,12 @@
       "first_lines": [
         "CHAPTER 2",
         "BACKGROUND AND RELATED WORK",
-        "This chapter reviews knowledge structures for language-model understanding and reason-",
-        "ing. We first introduce how explicit relationships organize external information and how this"
+        "This chapter reviews how knowledge graphs (KGs) and other explicit structures support",
+        "language-model understanding and reasoning. We first introduce how relationships organize"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2240,
+      "text_length": 2274,
       "rotation": 0
     },
     {
@@ -1399,12 +1402,12 @@
       "first_lines": [
         "determineswhether mentions in different passagesshare a node. AGRAGadds synonymedges",
         "betweensimilarentitystringstoconnectexpressionsindexedasseparatenodes[15].",
-        "Oncetheinputismappedtothegraph,neighborhoods,paths,andsubgraphsprovidedifferent",
-        "ways to select information. A neighborhood supplies facts around a linked entity. A path can"
+        "Oncetheinputismappedtothegraph,neighborhoods,paths,andsubgraphsprovidediffer-",
+        "ent ways to select information. A neighborhood supplies facts around a linked entity. A path"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2862,
+      "text_length": 2812,
       "rotation": 0
     },
     {
@@ -1440,7 +1443,7 @@
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2500,
+      "text_length": 2498,
       "rotation": 0
     },
     {
@@ -1451,14 +1454,14 @@
         841.89
       ],
       "first_lines": [
-        "evidenceisretrievedforsubsequentqueries.",
+        "subsequentqueries.",
         "2.4 Retrieval-augmented Generation",
-        "Retrieval-augmentedgenerationconditionsagenerativemodeloninformationselectedfroman",
-        "externalcollection[33]. Aretrievalstagemapsthequerytoindexedevidence,andageneration"
+        "Retrieval-augmented generation (RAG) conditions a generative model on information selected",
+        "from an external collection [33]. A retrieval stage maps the query to indexed evidence, and"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2611,
+      "text_length": 2626,
       "rotation": 0
     },
     {
@@ -1487,14 +1490,14 @@
         841.89
       ],
       "first_lines": [
-        "graphfacts,atraversalcanreturncandidatelabels,andapromptcancombineselectedrelation-",
-        "ships with source passages. Graph retrieval makes these connections available during evidence",
-        "selection.",
-        "2.5 Graph-based Evidence Retrieval"
+        "Table2.1: Representativeretrievalorganizationsandtheevidencestructurestheyexpose. Each",
+        "rowreferstothecitedmethod’sdesign.",
+        "Method Indexedrepresentation Query-relatedretrievaloperation",
+        "DPR[6] Densepassagerepresentations Question–passagesimilarityscoring"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2238,
+      "text_length": 2171,
       "rotation": 0
     },
     {
@@ -1505,14 +1508,14 @@
         841.89
       ],
       "first_lines": [
-        "Table2.1: Representativeretrievalorganizationsandtheevidencestructurestheyexpose. Each",
-        "rowreferstothecitedmethod’sdesign.",
-        "Method Indexedrepresentation Query-relatedretrievaloperation",
-        "DPR[6] Densepassagerepresentations Question–passagesimilarityscoring"
+        "connecting retrieval instead selects paths that include a specified set of nodes, admitting",
+        "intermediate nodes when needed. The former locates relevant graph regions; the latter",
+        "constructsconnectionsamongrequiredevidenceitems.",
+        "The retrieved graph must be converted into model input. Entity retrieval requires finding"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2406,
+      "text_length": 2466,
       "rotation": 0
     },
     {
@@ -1523,14 +1526,14 @@
         841.89
       ],
       "first_lines": [
-        "motivatesspecifyingwhichstructuraloperationsareperformedbygraphalgorithmsandwhich",
         "decisionsarelefttoalanguagemodel. Inourretrievalpipelines,graphconstructionandselection",
         "definetheevidencepassedtothefinalpredictor.",
-        "2.6 Multimodal Retrieval and Context Serving"
+        "2.6 Multimodal Retrieval and Context Serving",
+        "Multimodal QA requires evidence represented in more than one modality. MultiModalQA"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2473,
+      "text_length": 2451,
       "rotation": 0
     },
     {
@@ -1541,14 +1544,14 @@
         841.89
       ],
       "first_lines": [
-        "supporting evidence and presenting the response. The MGRAG evaluation uses six MRAMG",
-        "subsetstogetherwithMMQA.Chapter6specifiestheretrievalandanswer-assessmentprotocol",
-        "usedforthesedatasets.",
-        "Onceevidenceisretrieved,thesystemmustprocessitasmodelcontext. Inanautoregressive"
+        "Chapter6specifiestheretrievalandanswer-assessmentprotocolusedforthesedatasets.",
+        "Onceevidenceisretrieved,thesystemmustprocessitasmodelcontext. Inanautoregressive",
+        "Transformer,theprefillstagecomputesrepresentationsforthesuppliedinput,anddecodinggen-",
+        "erates answer tokens. The key-value (KV) cache stores tensors from processed input positions"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2311,
+      "text_length": 2328,
       "rotation": 0
     },
     {
@@ -1559,16 +1562,16 @@
         841.89
       ],
       "first_lines": [
-        "study analyzes this representation problem through fact decomposition, qualifier capture, and",
-        "graphreception.",
         "2.7.1 Facts, Qualifiers, and Decomposition",
-        "Ahyper-relationalfactextendsamaintriplewithasetofqualifierpairs,"
+        "Ahyper-relationalfactextendsamaintriplewithasetofqualifierpairs,",
+        "𝐹 = (𝑠,𝑟,𝑜,𝒬), 𝒬 = {(𝑞𝑟 ,𝑞𝑒 )}𝑛 . (2.1)",
+        "𝑖 𝑖 𝑖=1"
       ],
       "figures": [
         "Figure 2.1 reproduces the original comparison, including database reification. The study"
       ],
       "tables": [],
-      "text_length": 2423,
+      "text_length": 2509,
       "rotation": 0
     },
     {
@@ -1621,12 +1624,12 @@
       "first_lines": [
         "2.8 Research Questions Emerging from the Background",
         "Knowledge-enhanced annotation motivates our first question about supplying missing context",
-        "andlearningitscorrespondencetolabels. Dependenceonexistinggraphsandsupervisedtrain-",
-        "ingthenmotivatesgraphconstructionfromtaskdataandadaptationthroughretrieval. Extending"
+        "and relating it to target labels. Constructing relationships from task data then makes the graph",
+        "itself an index for candidate-label retrieval. Extending the retrieval target to answer generation"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 538,
+      "text_length": 626,
       "rotation": 0
     },
     {
@@ -1644,7 +1647,7 @@
       ],
       "figures": [],
       "tables": [],
-      "text_length": 1949,
+      "text_length": 1976,
       "rotation": 0
     },
     {
@@ -1664,7 +1667,7 @@
         "Figure 3.1: Two annotation diﬀiculties in the original KGLink examples. A graph description"
       ],
       "tables": [],
-      "text_length": 2067,
+      "text_length": 2135,
       "rotation": 0
     },
     {
@@ -1678,11 +1681,11 @@
         "Figure3.2: KGLink’s graph-processing and language-model components. Candidate-type text,",
         "column feature vectors, and a contextual type-representation objective connect external knowl-",
         "edgetoannotation. OriginalimagereproducedfromKGLink[9],Fig.3.",
-        "Graphdescriptionsandcellvaluessharetheencoderinputbudget. Wethereforeselectrows"
+        "3.3 KG-derived Candidate Types"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 1443,
+      "text_length": 1364,
       "rotation": 0
     },
     {
@@ -1700,7 +1703,7 @@
       ],
       "figures": [],
       "tables": [],
-      "text_length": 1780,
+      "text_length": 1806,
       "rotation": 0
     },
     {
@@ -1714,13 +1717,13 @@
         "Figure 3.4: Cross-column evidence in the original album-and-musician example. Graph links",
         "connect candidate interpretations of cell mentions in the same row. Original image reproduced",
         "fromKGLink[9],Fig.5.",
-        "selection."
+        "supportfromothercolumns. Entitieswithmoresuchsupportcontributemoretocandidate-type"
       ],
       "figures": [
         "Figure 3.4: Cross-column evidence in the original album-and-musician example. Graph links"
       ],
       "tables": [],
-      "text_length": 853,
+      "text_length": 910,
       "rotation": 0
     },
     {
@@ -1731,14 +1734,14 @@
         841.89
       ],
       "first_lines": [
-        "where𝑙𝑠 istheentity’sBM25linkingscore. Unlinkedcellsusezeroasdescribedintheevalu-",
-        "𝑒",
-        "ationprotocol. Arow’sscoresumsthescoresofitscells,",
-        "𝑙𝑠 𝑟 = ∑ 𝑙𝑠 𝑚𝑟 𝑐 . (3.3)"
+        "where 𝑙𝑠 𝑚𝑟 is the score of the mention in row 𝑟 and column 𝑐, 𝐸̂ 𝑚𝑟 is its filtered entity set, and",
+        "𝑐 𝑐",
+        "𝑙𝑠 is the BM25 linking score of candidate entity 𝑒. Unlinked cells use zero as described in the",
+        "𝑒"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2417,
+      "text_length": 2465,
       "rotation": 0
     },
     {
@@ -1749,14 +1752,14 @@
         841.89
       ],
       "first_lines": [
+        "𝑒 is the selected entity, 𝑝 a predicate, and 𝑜 a neighboring object, the sequence consists of the",
+        "entitylabelfollowedbypredicate–objectdescriptions. Encodingthistextyieldsafeaturevector",
         "forthecolumn. Apaddingsequenceisusedwhenthecolumnhasnoretrievedentity.",
-        "3.4 Language Model Integration",
-        "3.4.1 Table Serialization and Column Representations",
-        "KGLink adapts the multi-column serialization used by Doduo [37]. A special [CLS] token"
+        "3.4 Language Model Integration"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2115,
+      "text_length": 1961,
       "rotation": 0
     },
     {
@@ -1770,13 +1773,13 @@
         "Figure 3.5: Contextual type-representation training with masked and ground-truth table inputs.",
         "Thetrue-typetableisconstructedduringtraining. OriginalimagereproducedfromKGLink[9],",
         "Fig.6.",
-        "coding the two sequences produces contextual representations for the true type and its masked"
+        "3.4.2 Contextual Type Representation Learning"
       ],
       "figures": [
         "Figure 3.5: Contextual type-representation training with masked and ground-truth table inputs."
       ],
       "tables": [],
-      "text_length": 1108,
+      "text_length": 1324,
       "rotation": 0
     },
     {
@@ -1787,14 +1790,14 @@
         841.89
       ],
       "first_lines": [
-        "𝑌 and𝑌 . Themainpaperwritestheauxiliaryobjectiveas",
-        "msk gt",
-        "𝑉",
-        "𝑗 𝑗"
+        "trainingloss.",
+        "Withcontextualvector𝐻 andtemperature𝒯,vocabularyprojectiongives",
+        "𝐻",
+        "𝑌 = Softmax 𝑊 , (3.5)"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 1656,
+      "text_length": 1641,
       "rotation": 0
     },
     {
@@ -1805,19 +1808,37 @@
         841.89
       ],
       "first_lines": [
-        "support across rows. The implementation’s limits on retrieved entities and serialized columns",
-        "constraintheseoperationsintheevaluatedsetting. TheexternalWikidataindexispreparedwith",
-        "Elasticsearchandsupplieslexicalretrievalscores.",
-        "Theoriginalanalysisdenotesmaximumtablerowsandcolumnsby𝑅and𝐶,thenumberof"
+        "Here ℒ combines classification loss ℒ and representation loss ℒ , with trainable",
+        "total CE DMLM",
+        "parameters𝜎 and𝜎 ,respectively. ThisindexingfollowsFigure3.2;thesourceequationassigns",
+        "0 1"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2188,
+      "text_length": 2147,
       "rotation": 0
     },
     {
       "physical_page": 47,
       "label": "33",
+      "size": [
+        595.28,
+        841.89
+      ],
+      "first_lines": [
+        "3.6 Experimental Evaluation",
+        "3.6.1 Datasets and Protocol",
+        "The evaluation uses SemTab 2019 and a modified VizNet subset [36, 86]. SemTab includes ta-",
+        "blesderivedfromWikipedia,DBpedia,andtheT2Dv2GoldStandardsources. Theexperiment"
+      ],
+      "figures": [],
+      "tables": [],
+      "text_length": 2227,
+      "rotation": 0
+    },
+    {
+      "physical_page": 48,
+      "label": "34",
       "size": [
         595.28,
         841.89
@@ -1830,29 +1851,10 @@
       ],
       "figures": [],
       "tables": [
-        "Table 3.1: Column-type annotation results reported for KGLink. Scores and missing entries"
+        "Table 3.1: Column-type annotation results reported for KGLink. Scores and missing entries",
+        "Table 3.2: Reported KGLink variant scores. The abbreviations 𝑤/𝑜 𝑚𝑠𝑘, 𝑤/𝑜 𝑐𝑡, and 𝑤/𝑜 𝑓𝑣"
       ],
-      "text_length": 2034,
-      "rotation": 0
-    },
-    {
-      "physical_page": 48,
-      "label": "34",
-      "size": [
-        595.28,
-        841.89
-      ],
-      "first_lines": [
-        "Table 3.2: Reported KGLink variant scores. The table reproduces the numeric columns and",
-        "variantnamesoftheoriginalablationtable.",
-        "SemTab VizNet",
-        "Variant Accuracy WeightedF1 Accuracy WeightedF1"
-      ],
-      "figures": [],
-      "tables": [
-        "Table 3.2: Reported KGLink variant scores. The table reproduces the numeric columns and"
-      ],
-      "text_length": 2077,
+      "text_length": 1911,
       "rotation": 0
     },
     {
@@ -1871,10 +1873,9 @@
       "figures": [],
       "tables": [
         "Table 3.3: Reported accuracy on the VizNet test subset whose tables have no extracted KG",
-        "Table 3.3 compares annotation accuracy without retrieved KG evidence. KGLink obtains",
-        "Table 3.4 shows that linkage-ranked rows improve annotation over taking the first rows on both"
+        "Table 3.3 compares annotation accuracy without retrieved KG evidence. KGLink obtains"
       ],
-      "text_length": 1713,
+      "text_length": 1977,
       "rotation": 0
     },
     {
@@ -1885,17 +1886,19 @@
         841.89
       ],
       "first_lines": [
-        "95.0",
-        "92.5",
-        "90.0",
-        "87.5"
+        "Table3.4: Reportedcomparisonbetweenlinkage-rankedrowselectionandselectioninoriginal",
+        "tableorder. Therowbudget𝑘isthe numberofretainedrows.",
+        "SemTab VizNet",
+        "Selection Accuracy WeightedF1 Accuracy WeightedF1"
       ],
       "figures": [
         "Figure 3.6: Reported effect of the retained row budget 𝑘. The original two subfigures compare",
-        "Figure 3.6 shows the measured relation between input selection,"
+        "Figure 3.6 shows the measured relation"
       ],
-      "tables": [],
-      "text_length": 1692,
+      "tables": [
+        "Table 3.4 shows that linkage-ranked rows improve annotation over taking the first rows on both"
+      ],
+      "text_length": 1756,
       "rotation": 0
     },
     {
@@ -1915,12 +1918,30 @@
         "Figure 3.7: Training and inference time reported on VizNet. Original image reproduced from"
       ],
       "tables": [],
-      "text_length": 1419,
+      "text_length": 1297,
       "rotation": 0
     },
     {
       "physical_page": 52,
       "label": "38",
+      "size": [
+        595.28,
+        841.89
+      ],
+      "first_lines": [
+        "theencodertousethisinformation.",
+        "Removing either the masked representation task or KG information lowers the full BERT",
+        "configuration’s annotation scores. Linkage-based row selection also improves the results. On",
+        "tables without retrieved KG evidence, the trained encoder continues to annotate from the table"
+      ],
+      "figures": [],
+      "tables": [],
+      "text_length": 864,
+      "rotation": 0
+    },
+    {
+      "physical_page": 53,
+      "label": "39",
       "size": [
         595.28,
         841.89
@@ -1933,12 +1954,12 @@
       ],
       "figures": [],
       "tables": [],
-      "text_length": 1989,
+      "text_length": 1990,
       "rotation": 0
     },
     {
-      "physical_page": 53,
-      "label": "39",
+      "physical_page": 54,
+      "label": "40",
       "size": [
         595.28,
         841.89
@@ -1953,12 +1974,12 @@
         "Figure 4.1: Two rounds of the dynamic classification task. New abuse categories extend the"
       ],
       "tables": [],
-      "text_length": 1560,
+      "text_length": 1551,
       "rotation": 0
     },
     {
-      "physical_page": 54,
-      "label": "40",
+      "physical_page": 55,
+      "label": "41",
       "size": [
         595.28,
         841.89
@@ -1973,12 +1994,12 @@
         "Figure 4.2: GORAG’s offline indexing, query-dependent retrieval, classification, and online"
       ],
       "tables": [],
-      "text_length": 2190,
+      "text_length": 2290,
       "rotation": 0
     },
     {
-      "physical_page": 55,
-      "label": "41",
+      "physical_page": 56,
+      "label": "42",
       "size": [
         595.28,
         841.89
@@ -1991,25 +2012,7 @@
       ],
       "figures": [],
       "tables": [],
-      "text_length": 1834,
-      "rotation": 0
-    },
-    {
-      "physical_page": 56,
-      "label": "42",
-      "size": [
-        595.28,
-        841.89
-      ],
-      "first_lines": [
-        "4.2.3 Merging label rounds",
-        "At each round, we merge the new graph with the accumulated index by taking the unions of",
-        "their node and edge sets. Earlier labels and their associations remain available for subsequent",
-        "retrieval."
-      ],
-      "figures": [],
-      "tables": [],
-      "text_length": 2243,
+      "text_length": 1986,
       "rotation": 0
     },
     {
@@ -2020,14 +2023,14 @@
         841.89
       ],
       "first_lines": [
-        "4.3.1 Tree and auxiliary-graph operations",
-        "GORAGusesagreedyterminal-connectingprocedurebasedonMehlhorn’salgorithm[93]. The",
-        "mapped keywords serve as terminals. An auxiliary graph 𝐻 represents connections between",
-        "terminals, with edge weights given by path costs. A minimum spanning tree of 𝐻 selects a"
+        "valuessummarizesrepeatedassociationswithoutconcatenatingeverysupporttextintotheclas-",
+        "sificationprompt.",
+        "4.2.3 Merging label rounds",
+        "At each round, we merge the new graph with the accumulated index by taking the unions of"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 1699,
+      "text_length": 2101,
       "rotation": 0
     },
     {
@@ -2038,19 +2041,37 @@
         841.89
       ],
       "first_lines": [
-        "The prediction precedes insertion, so a new keyword’s association can affect later queries",
-        "butnotthepredictionthatcreatedit. Incorrectpredictedlabelscanpropagatethroughthoseas-",
-        "sociations. Theofflineablationsuppressesonlineexpansion,measuringitscontributionrelative",
-        "toanindexthatreceivesnosuchquery-dependentadditions."
+        "This terminal-connecting objective is related to the Steiner tree problem. In that problem,",
+        "the required terminals are a subset of graph vertices, and the solution may use additional ver-",
+        "ticestoconnectthem. Anordinaryminimumspanningtreeinsteadspansallverticesofitsinput",
+        "graph. TheseobjectsplaydistinctrolesinGORAG’sprocedure. GORAGusestheseintermedi-"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2212,
+      "text_length": 1975,
       "rotation": 0
     },
     {
       "physical_page": 59,
       "label": "45",
+      "size": [
+        595.28,
+        841.89
+      ],
+      "first_lines": [
+        "predictedlabel𝑦∗. Theupdatecanbewrittenas",
+        "𝑡",
+        "𝒱𝑟 ← 𝒱𝑟 ∪𝒱𝑡 , (4.7)",
+        "notexist"
+      ],
+      "figures": [],
+      "tables": [],
+      "text_length": 1813,
+      "rotation": 0
+    },
+    {
+      "physical_page": 60,
+      "label": "46",
       "size": [
         595.28,
         841.89
@@ -2065,12 +2086,12 @@
       "tables": [
         "Table 4.1: Dataset statistics for the four-round experiments, transposed from the original table."
       ],
-      "text_length": 1922,
+      "text_length": 2109,
       "rotation": 0
     },
     {
-      "physical_page": 60,
-      "label": "46",
+      "physical_page": 61,
+      "label": "47",
       "size": [
         595.28,
         841.89
@@ -2082,32 +2103,8 @@
         "Method Round1 Round2 Round3 Round4"
       ],
       "figures": [],
-      "tables": [
-        "Table 4.3: WOS classification accuracy with 5 support examples per label. Qwen2.5-7B is the"
-      ],
-      "text_length": 1874,
-      "rotation": 0
-    },
-    {
-      "physical_page": 61,
-      "label": "47",
-      "size": [
-        595.28,
-        841.89
-      ],
-      "first_lines": [
-        "Table 4.5: IFS-Rel classification accuracy with one support example per label. GPT-4o is the",
-        "RAGbackbone. ValuesandemphasisreproducethecorrespondingcolumnsofGORAG’smain",
-        "table.",
-        "Method Round1 Round2 Round3 Round4"
-      ],
-      "figures": [],
-      "tables": [
-        "Table 4.5: IFS-Rel classification accuracy with one support example per label. GPT-4o is the",
-        "Table 4.6: IFS-Rel classification accuracy with 5 support examples per label. GPT-4o is the",
-        "Table 4.7: IFS-Rel classification accuracy with 10 support examples per label. GPT-4o is the"
-      ],
-      "text_length": 1426,
+      "tables": [],
+      "text_length": 2137,
       "rotation": 0
     },
     {
@@ -2118,19 +2115,43 @@
         841.89
       ],
       "first_lines": [
-        "Table4.8: AblationexperimentsonWOSforGORAG’svariants.",
-        "Round",
-        "Dataset Model",
-        "R1 R2 R3 R4"
+        "Table 4.3: WOS classification accuracy with 5 support examples per label. Qwen2.5-7B is the",
+        "RAGbackbone. ValuesandemphasisreproducethecorrespondingcolumnsofGORAG’smain",
+        "table.",
+        "Method Round1 Round2 Round3 Round4"
       ],
       "figures": [],
-      "tables": [],
-      "text_length": 2156,
+      "tables": [
+        "Table 4.3: WOS classification accuracy with 5 support examples per label. Qwen2.5-7B is the",
+        "Table 4.5: IFS-Rel classification accuracy with one support example per label. GPT-4o is the",
+        "Table 4.6: IFS-Rel classification accuracy with 5 support examples per label. GPT-4o is the"
+      ],
+      "text_length": 1889,
       "rotation": 0
     },
     {
       "physical_page": 63,
       "label": "49",
+      "size": [
+        595.28,
+        841.89
+      ],
+      "first_lines": [
+        "Table 4.7: IFS-Rel classification accuracy with 10 support examples per label. GPT-4o is the",
+        "RAGbackbone. ValuesandemphasisreproducethecorrespondingcolumnsofGORAG’smain",
+        "table.",
+        "Method Round1 Round2 Round3 Round4"
+      ],
+      "figures": [],
+      "tables": [
+        "Table 4.7: IFS-Rel classification accuracy with 10 support examples per label. GPT-4o is the"
+      ],
+      "text_length": 2039,
+      "rotation": 0
+    },
+    {
+      "physical_page": 64,
+      "label": "50",
       "size": [
         595.28,
         841.89
@@ -2143,12 +2164,12 @@
       ],
       "figures": [],
       "tables": [],
-      "text_length": 1999,
+      "text_length": 2156,
       "rotation": 0
     },
     {
-      "physical_page": 64,
-      "label": "50",
+      "physical_page": 65,
+      "label": "51",
       "size": [
         595.28,
         841.89
@@ -2163,12 +2184,12 @@
         "Figure 4.3: Total time in minutes for the one-shot four-round experiments with Qwen2.5-7B."
       ],
       "tables": [],
-      "text_length": 1817,
+      "text_length": 1697,
       "rotation": 0
     },
     {
-      "physical_page": 65,
-      "label": "51",
+      "physical_page": 66,
+      "label": "52",
       "size": [
         595.28,
         841.89
@@ -2184,12 +2205,12 @@
         "Figure 4.5 reproduces a contextual-abuse example from the original study. The query contains"
       ],
       "tables": [],
-      "text_length": 1685,
+      "text_length": 1714,
       "rotation": 0
     },
     {
-      "physical_page": 66,
-      "label": "52",
+      "physical_page": 67,
+      "label": "53",
       "size": [
         595.28,
         841.89
@@ -2204,12 +2225,12 @@
         "Figure 4.5: A contextual-abuse example and its selected graph connections. Reproduced from"
       ],
       "tables": [],
-      "text_length": 866,
+      "text_length": 916,
       "rotation": 0
     },
     {
-      "physical_page": 67,
-      "label": "53",
+      "physical_page": 68,
+      "label": "54",
       "size": [
         595.28,
         841.89
@@ -2218,18 +2239,38 @@
         "CHAPTER 5",
         "CONNECTED EVIDENCE SELECTION FOR LANGUAGE",
         "MODELS WITH AGRAG",
-        "ThischapterisbasedonAGRAG:AdvancedGraph-basedRetrieval-AugmentedGeneration"
+        "This chapter studies connected evidence retrieval for large language models (LLMs), based"
       ],
       "figures": [
         "Figure 5.2 illustrates"
       ],
       "tables": [],
-      "text_length": 2161,
+      "text_length": 2245,
       "rotation": 0
     },
     {
-      "physical_page": 68,
-      "label": "54",
+      "physical_page": 69,
+      "label": "55",
+      "size": [
+        595.28,
+        841.89
+      ],
+      "first_lines": [
+        "generation. Ahybridretrieversuppliesadditionalpassagesfromthesamecorpus. Theoutputis",
+        "ananswerconditionedonthequery,atextualserializationoftheretrievedgraph,andthehybrid",
+        "passages.",
+        "Entity–relationedgesrepresentfacts,whilepassagenodeslinkthosefactstosourcetext. We"
+      ],
+      "figures": [
+        "Figure 5.1 reproduces the original"
+      ],
+      "tables": [],
+      "text_length": 1915,
+      "rotation": 0
+    },
+    {
+      "physical_page": 70,
+      "label": "56",
       "size": [
         595.28,
         841.89
@@ -2241,47 +2282,10 @@
         "Cryptocurrency"
       ],
       "figures": [
-        "Figure 5.1: The AGRAG pipeline. The original figure separates corpus preparation, query-",
-        "Figure 5.1 reproduces the original"
+        "Figure 5.1: The AGRAG pipeline. The original figure separates corpus preparation, query-"
       ],
       "tables": [],
-      "text_length": 2037,
-      "rotation": 0
-    },
-    {
-      "physical_page": 69,
-      "label": "55",
-      "size": [
-        595.28,
-        841.89
-      ],
-      "first_lines": [
-        "Corpus indexing performs chunking, entity and relation extraction, passage linking, and",
-        "dense and sparse indexing. Query processing maps the question to facts, computes influence",
-        "scoresandedgecosts,expandstheevidencesubgraph,andretrieveshybridpassages.",
-        "The statistical component replaces the entity extraction step used in the compared graph"
-      ],
-      "figures": [],
-      "tables": [],
-      "text_length": 1926,
-      "rotation": 0
-    },
-    {
-      "physical_page": 70,
-      "label": "56",
-      "size": [
-        595.28,
-        841.89
-      ],
-      "first_lines": [
-        "5.2.3 Relations, passage nodes, and synonyms",
-        "For each chunk, the language model receives the selected entity set and the chunk text, and",
-        "extractsrelations,",
-        "ℰ = LLM(𝒱 ,𝑡,𝑝 ). (5.4)"
-      ],
-      "figures": [],
-      "tables": [],
-      "text_length": 1837,
+      "text_length": 2089,
       "rotation": 0
     },
     {
@@ -2292,14 +2296,14 @@
         841.89
       ],
       "first_lines": [
-        "Thehighest-scoring𝑘 factsformtherawmappedsetℱ . Themainsettinguses𝑘 = 5. This",
-        "𝑎 raw 𝑎",
-        "stagelocatescandidatefactsintheindexedgraphbeforegraphpropagationbegins.",
-        "Amodel-basedfilteringstepthenevaluatestherawfactswithrespecttothequery,"
+        "phrase. Weexaminethen-gramboundaryandthresholdinthesensitivitystudy.",
+        "Shared entities connect passages in the graph. These links are useful when the extracted",
+        "strings identify compatible entities across their occurrences; ambiguous mentions can instead",
+        "createmisleadingconnections."
       ],
       "figures": [],
       "tables": [],
-      "text_length": 1915,
+      "text_length": 2065,
       "rotation": 0
     },
     {
@@ -2310,19 +2314,55 @@
         841.89
       ],
       "first_lines": [
-        "Foranedge𝑒 = (𝑢,𝑣)associatedwithfact𝑓 ,AGRAGdefines",
-        "𝑒",
-        "1−MS(𝐪,𝐟 )",
-        "𝑒"
+        "and𝐟 = ℳ(𝑓),themappingscoreis",
+        "MS(𝐪,𝐟) = cos(𝐪,𝐟). (5.5)",
+        "Here MS is cosine similarity, 𝐪 is the encoded query 𝑞, and 𝐟 is the encoded triple fact 𝑓. The",
+        "highest-scoring 𝑘 facts form the raw mapped set ℱ . The main setting uses 𝑘 = 5. This"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 1562,
+      "text_length": 1768,
       "rotation": 0
     },
     {
       "physical_page": 73,
       "label": "59",
+      "size": [
+        595.28,
+        841.89
+      ],
+      "first_lines": [
+        "𝒱 are the graph edge and node sets. Nonadjacent node pairs receive the constant term in this",
+        "operator. The recurrence uses this matrix with the damping value in Equation 5.7, followed by",
+        "passage-nodescaling.",
+        "We compute node influence on the indexed graph before expansion. These scores remain"
+      ],
+      "figures": [],
+      "tables": [],
+      "text_length": 1987,
+      "rotation": 0
+    },
+    {
+      "physical_page": 74,
+      "label": "60",
+      "size": [
+        595.28,
+        841.89
+      ],
+      "first_lines": [
+        "inthemainpaperassignsits2-approximationstatementtothisMCSTconstructionstage.",
+        "Subsequent expansion examines neighboring candidates. A candidate node 𝑣 connected by",
+        "anedgeofcost𝑐 isconsideredthroughtheratio",
+        "(MCMI,𝑣)"
+      ],
+      "figures": [],
+      "tables": [],
+      "text_length": 2176,
+      "rotation": 0
+    },
+    {
+      "physical_page": 75,
+      "label": "61",
       "size": [
         595.28,
         841.89
@@ -2337,43 +2377,7 @@
         "Figure 5.2: The original AGRAG evidence-expansion example. Red triples are query-mapped"
       ],
       "tables": [],
-      "text_length": 2326,
-      "rotation": 0
-    },
-    {
-      "physical_page": 74,
-      "label": "60",
-      "size": [
-        595.28,
-        841.89
-      ],
-      "first_lines": [
-        "stated subgraph optimization problem and a 2-approximation result for the initial terminal-",
-        "connecting stage. The expansion procedure adds further evidence after that stage. The ablation",
-        "replacestheexpandedsubgraphwiththeinitialSteiner-treerepresentation.",
-        "The graph returned by retrieval is serialized as 𝑔 = StrConcat(𝒱 ,ℰ ). This repre-"
-      ],
-      "figures": [],
-      "tables": [],
-      "text_length": 1841,
-      "rotation": 0
-    },
-    {
-      "physical_page": 75,
-      "label": "61",
-      "size": [
-        595.28,
-        841.89
-      ],
-      "first_lines": [
-        "Language-model calls contribute to relation extraction during indexing and to filtering and",
-        "answergenerationonline.",
-        "Thesource’sgraph-operationanalysisassigns𝑂(|𝒱||𝒯 |)timetoentityextractionandpas-",
-        "𝑐"
-      ],
-      "figures": [],
-      "tables": [],
-      "text_length": 2305,
+      "text_length": 1978,
       "rotation": 0
     },
     {
@@ -2384,19 +2388,55 @@
         841.89
       ],
       "first_lines": [
-        "with its classification-specific configuration retained where applicable. The compar-",
-        "ison includes NaiveRAG, LongLLMLingua [96], RAPTOR [104], SiReRAG [105],",
-        "G-Retriever [106], MIXRAG [107], GraphRAG [14], LightRAG [59], HippoRAG2 [97], and",
-        "Fast-GraphRAG [108]. These methods represent passage retrieval, compression, hierarchical"
+        "Thefinalanswerisgeneratedthrough",
+        "𝐴 = LLM(𝑞,𝑔,𝒯 ,𝑝 ). (5.14)",
+        "𝑞 HR gen",
+        "Here 𝐴 is the generated answer, 𝑞 the query, 𝑔 the serialized selected graph, 𝒯 the hybrid"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2156,
+      "text_length": 2133,
       "rotation": 0
     },
     {
       "physical_page": 77,
       "label": "63",
+      "size": [
+        595.28,
+        841.89
+      ],
+      "first_lines": [
+        "5.7 Experimental Evaluation",
+        "5.7.1 Tasks, corpora, and model settings",
+        "We evaluate AGRAG on Novel and Medical from GraphRAG-bench [100], together with",
+        "WOS [95] and IFS-Rel [10] for classification. Novel contains 5,140 chunks, 63,887 graph"
+      ],
+      "figures": [],
+      "tables": [],
+      "text_length": 2409,
+      "rotation": 0
+    },
+    {
+      "physical_page": 78,
+      "label": "64",
+      "size": [
+        595.28,
+        841.89
+      ],
+      "first_lines": [
+        "the RAGAS framework [110, 111] and the task-specific protocol. Coverage concerns inclusion",
+        "ofrequiredinformation,whereasfaithfulnessconcernssupportforgeneratedclaims.",
+        "For generated answer sequence 𝐴 and reference sequence 𝐴ref, the source defines its re-",
+        "𝑞 𝑞"
+      ],
+      "figures": [],
+      "tables": [],
+      "text_length": 1961,
+      "rotation": 0
+    },
+    {
+      "physical_page": 79,
+      "label": "65",
       "size": [
         595.28,
         841.89
@@ -2416,8 +2456,8 @@
       "rotation": 0
     },
     {
-      "physical_page": 78,
-      "label": "64",
+      "physical_page": 80,
+      "label": "66",
       "size": [
         595.28,
         841.89
@@ -2437,8 +2477,8 @@
       "rotation": 0
     },
     {
-      "physical_page": 79,
-      "label": "65",
+      "physical_page": 81,
+      "label": "67",
       "size": [
         595.28,
         841.89
@@ -2451,14 +2491,15 @@
       ],
       "figures": [],
       "tables": [
-        "Table 5.5: Text classification with Qwen2.5-14B-Instruct. Results from the AGRAG main ex-"
+        "Table 5.5: Text classification with Qwen2.5-14B-Instruct. Results from the AGRAG main ex-",
+        "Table 5.6 separates indexing time, querying time, input tokens, and output tokens. For Novel,"
       ],
-      "text_length": 1704,
+      "text_length": 1757,
       "rotation": 0
     },
     {
-      "physical_page": 80,
-      "label": "66",
+      "physical_page": 82,
+      "label": "68",
       "size": [
         595.28,
         841.89
@@ -2471,49 +2512,9 @@
       ],
       "figures": [],
       "tables": [
-        "Table 5.6: Indexing / querying time in minutes. Qwen2.5-14B-Instruct; original paired mea-",
-        "Table 5.6 separates indexing time, querying time, input tokens, and output tokens. For Novel,"
+        "Table 5.6: Indexing / querying time in minutes. Qwen2.5-14B-Instruct; original paired mea-"
       ],
-      "text_length": 1443,
-      "rotation": 0
-    },
-    {
-      "physical_page": 81,
-      "label": "67",
-      "size": [
-        595.28,
-        841.89
-      ],
-      "first_lines": [
-        "Table5.7: Input/outputtokensperquery. Samesourceexperimentastheprecedingtimetable.",
-        "Method Novel Medical WOS IFS-Rel",
-        "NaiveRAG 9,437 / 1,708 7,473 / 379 7,292 / 29 4,521 / 16",
-        "L.LLMLingua 8,466 / 1,750 5,686 / 390 5,861 / 31 2,757 / 14"
-      ],
-      "figures": [],
-      "tables": [
-        "Table 5.8: Creative generation ablation with Qwen2.5-14B-Instruct. Values retain the original",
-        "Table 5.9: Contextual summarization ablation with Qwen2.5-14B-Instruct. Values retain the"
-      ],
-      "text_length": 1631,
-      "rotation": 0
-    },
-    {
-      "physical_page": 82,
-      "label": "68",
-      "size": [
-        595.28,
-        841.89
-      ],
-      "first_lines": [
-        "Table5.10: ComplexreasoningablationwithQwen2.5-14B-Instruct. Valuesretaintheoriginal",
-        "sourceablationprecision.",
-        "Method Novel ROG Novel ACC Medical ROG Medical ACC",
-        "AGRAG w. HR Only 0.303 0.453 0.334 0.636"
-      ],
-      "figures": [],
-      "tables": [],
-      "text_length": 1317,
+      "text_length": 1391,
       "rotation": 0
     },
     {
@@ -2524,19 +2525,40 @@
         841.89
       ],
       "first_lines": [
-        "5.7.5 Component ablations",
-        "Theablation compares hybrid retrievalalone, language-modelentity extraction, graph retrieval",
-        "without hybrid context, an initial tree without MCMI expansion, and retrieval without the raw-",
-        "tripletfilteringstep."
+        "Table 5.8: Creative generation ablation with Qwen2.5-14B-Instruct. Values retain the original",
+        "sourceablationprecision.",
+        "Method NovelFS NovelACC NovelCOV MedicalFS MedicalACC MedicalCOV",
+        "AGRAGw. HROnly 0.491 0.322 0.378 0.303 0.526 0.549"
       ],
       "figures": [],
-      "tables": [],
-      "text_length": 2354,
+      "tables": [
+        "Table 5.8: Creative generation ablation with Qwen2.5-14B-Instruct. Values retain the original",
+        "Table 5.9: Contextual summarization ablation with Qwen2.5-14B-Instruct. Values retain the"
+      ],
+      "text_length": 1562,
       "rotation": 0
     },
     {
       "physical_page": 84,
       "label": "70",
+      "size": [
+        595.28,
+        841.89
+      ],
+      "first_lines": [
+        "Table5.11: FactretrievalablationwithQwen2.5-14B-Instruct. Valuesretaintheoriginalsource",
+        "ablationprecision.",
+        "Method Novel ROG Novel ACC Medical ROG Medical ACC",
+        "AGRAG w. HR Only 0.323 0.487 0.355 0.619"
+      ],
+      "figures": [],
+      "tables": [],
+      "text_length": 2108,
+      "rotation": 0
+    },
+    {
+      "physical_page": 85,
+      "label": "71",
       "size": [
         595.28,
         841.89
@@ -2549,32 +2571,9 @@
       ],
       "figures": [],
       "tables": [
-        "Table 5.13: Creative generation in the low-resource setting. Qwen3-4B-Instruct-2507 on two",
-        "Table 5.15: Complex reasoning in the low-resource setting. Qwen3-4B-Instruct-2507 on two",
-        "Table 5.16: Fact retrieval in the low-resource setting. Qwen3-4B-Instruct-2507 on two 2080 Ti"
+        "Table 5.13: Creative generation in the low-resource setting. Qwen3-4B-Instruct-2507 on two"
       ],
-      "text_length": 1407,
-      "rotation": 0
-    },
-    {
-      "physical_page": 85,
-      "label": "71",
-      "size": [
-        595.28,
-        841.89
-      ],
-      "first_lines": [
-        "Table5.18: Medicallow-resourceeﬀiciency. Qwen3-4B-Instruct-2507ontwo2080TiGPUs.",
-        "Method Index min Query min Input tokens Output tokens",
-        "SiReRAG-L 18.1 182.3 5,113 827",
-        "HippoRAG2-L 21.8 162.4 5,577 584"
-      ],
-      "figures": [
-        "Figure 5.3. They",
-        "Figure 5.3: AGRAG parameter sensitivity on Novel (top) and Medical (bottom). The original"
-      ],
-      "tables": [],
-      "text_length": 1497,
+      "text_length": 2025,
       "rotation": 0
     },
     {
@@ -2585,19 +2584,61 @@
         841.89
       ],
       "first_lines": [
-        "5.8 Discussion and Chapter Summary",
-        "We proposed AGRAG to retrieve connected facts while retaining their source context. Query-",
-        "conditioned influence and semantic edge costs guide subgraph expansion, and hybrid passage",
-        "retrievalsupplementstheselectedgraph."
+        "Table 5.15: Complex reasoning in the low-resource setting. Qwen3-4B-Instruct-2507 on two",
+        "2080TiGPUs;valuesandemphasispreserved.",
+        "Method Novel ROG Novel ACC Medical ROG Medical ACC",
+        "SiReRAG-L 0.260 0.426 0.308 0.698"
       ],
       "figures": [],
-      "tables": [],
-      "text_length": 1145,
+      "tables": [
+        "Table 5.15: Complex reasoning in the low-resource setting. Qwen3-4B-Instruct-2507 on two",
+        "Table 5.16: Fact retrieval in the low-resource setting. Qwen3-4B-Instruct-2507 on two 2080 Ti"
+      ],
+      "text_length": 1021,
       "rotation": 0
     },
     {
       "physical_page": 87,
       "label": "73",
+      "size": [
+        595.28,
+        841.89
+      ],
+      "first_lines": [
+        "AGRAG-Lhasshorterindexingtotals.",
+        "The parameter study varies the maximum n-gram length over {1,3,5,7} and the extraction",
+        "threshold over {0.1,0.3,0.5,0.7}. The original heatmaps are reproduced in Figure 5.3. They",
+        "show accuracy across the tested combinations for Novel and Medical. The main experiment"
+      ],
+      "figures": [
+        "Figure 5.3. They",
+        "Figure 5.3: AGRAG parameter sensitivity on Novel (top) and Medical (bottom). The original"
+      ],
+      "tables": [],
+      "text_length": 1896,
+      "rotation": 0
+    },
+    {
+      "physical_page": 88,
+      "label": "74",
+      "size": [
+        595.28,
+        841.89
+      ],
+      "first_lines": [
+        "broader information coverage. Its corpus graph supports repeated textual queries through",
+        "query-conditioned evidence selection. Chapter 6 examines the complementary problem of",
+        "multimodal evidence, where the query guides graph construction and a requested relation may",
+        "correspondtoapathwithadifferenttopology."
+      ],
+      "figures": [],
+      "tables": [],
+      "text_length": 310,
+      "rotation": 0
+    },
+    {
+      "physical_page": 89,
+      "label": "75",
       "size": [
         595.28,
         841.89
@@ -2610,12 +2651,12 @@
       ],
       "figures": [],
       "tables": [],
-      "text_length": 1999,
+      "text_length": 1976,
       "rotation": 0
     },
     {
-      "physical_page": 88,
-      "label": "74",
+      "physical_page": 90,
+      "label": "76",
       "size": [
         595.28,
         841.89
@@ -2632,12 +2673,12 @@
         "Figure 6.2 shows three stages. Coarse-grained ranking orders text chunks and images accord-"
       ],
       "tables": [],
-      "text_length": 2246,
+      "text_length": 2302,
       "rotation": 0
     },
     {
-      "physical_page": 89,
-      "label": "75",
+      "physical_page": 91,
+      "label": "77",
       "size": [
         595.28,
         841.89
@@ -2650,32 +2691,32 @@
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2184,
+      "text_length": 2198,
       "rotation": 0
     },
     {
-      "physical_page": 90,
-      "label": "76",
+      "physical_page": 92,
+      "label": "78",
       "size": [
         595.28,
         841.89
       ],
       "first_lines": [
-        "sentations,",
-        "ℳ(𝑞 )+ℳ(𝑞 )",
+        "Foraquerycontainingtext𝑞 andanimagecaption𝑞 ,MGRAGaveragesthetworepre-",
         "txt cap",
-        "𝐡 = . (6.1)"
+        "sentations,",
+        "ℳ(𝑞 )+ℳ(𝑞 )"
       ],
       "figures": [
         "Figure 6.3 shows the query and evidence graph representations. The placeholder boxes de-"
       ],
       "tables": [],
-      "text_length": 2051,
+      "text_length": 2093,
       "rotation": 0
     },
     {
-      "physical_page": 91,
-      "label": "77",
+      "physical_page": 93,
+      "label": "79",
       "size": [
         595.28,
         841.89
@@ -2690,48 +2731,66 @@
         "Figure 6.3: Query and evidence graphs in path-based semantic matching. Placeholder entities"
       ],
       "tables": [],
-      "text_length": 1588,
-      "rotation": 0
-    },
-    {
-      "physical_page": 92,
-      "label": "78",
-      "size": [
-        595.28,
-        841.89
-      ],
-      "first_lines": [
-        "The chunk is also added as a passage node. MGRAG connects this node to the entities",
-        "extracted from it using the pseudo-relation consists_in, retaining the published relation",
-        "(𝑖)",
-        "nameandorientationfromchunktoentity. If𝒞 istheprefixofrankedchunksconsumedafter"
-      ],
-      "figures": [],
-      "tables": [],
-      "text_length": 1667,
-      "rotation": 0
-    },
-    {
-      "physical_page": 93,
-      "label": "79",
-      "size": [
-        595.28,
-        841.89
-      ],
-      "first_lines": [
-        "beddings,",
-        "𝑘",
-        "𝐡 = 𝐡 . (6.6)",
-        "𝑃(𝑢,𝑣) ⨁ 𝑟 𝑗"
-      ],
-      "figures": [],
-      "tables": [],
-      "text_length": 1885,
+      "text_length": 1475,
       "rotation": 0
     },
     {
       "physical_page": 94,
       "label": "80",
+      "size": [
+        595.28,
+        841.89
+      ],
+      "first_lines": [
+        "Here𝒱𝑐 andℰ𝑐 aretheentitiesandrelationsextractedfromchunk𝑐 forquery𝑞,and𝑝 isthe",
+        "𝑞 𝑞 ext",
+        "extraction prompt. Including 𝑞 makes the extraction selective. The model is asked to identify",
+        "eventsandrelationsrelevanttothecurrentquestion,ratherthantoenumerateeverydescribable"
+      ],
+      "figures": [],
+      "tables": [],
+      "text_length": 1908,
+      "rotation": 0
+    },
+    {
+      "physical_page": 95,
+      "label": "81",
+      "size": [
+        595.28,
+        841.89
+      ],
+      "first_lines": [
+        "6.5 Path-based Semantic Subgraph Matching",
+        "6.5.1 From edges to paths",
+        "A relation in the query graph can be expressed by several relations in the evidence graph.",
+        "MGRAG assigns text embeddings to entity and relation descriptions. For a path 𝑃(𝑢,𝑣) con-"
+      ],
+      "figures": [],
+      "tables": [],
+      "text_length": 1932,
+      "rotation": 0
+    },
+    {
+      "physical_page": 96,
+      "label": "82",
+      "size": [
+        595.28,
+        841.89
+      ],
+      "first_lines": [
+        "Thereturnedsubgraphistheunionoftheacceptedpaths,whichcansharenodesandedges.",
+        "Intermediateentitiesallowarelationstatedcompactlyinthequestiontomatchalongerdescrip-",
+        "tionintheevidence.",
+        "In the family-relation example, two father relations support one grandfather relation. The"
+      ],
+      "figures": [],
+      "tables": [],
+      "text_length": 2263,
+      "rotation": 0
+    },
+    {
+      "physical_page": 97,
+      "label": "83",
       "size": [
         595.28,
         841.89
@@ -2744,48 +2803,30 @@
       ],
       "figures": [],
       "tables": [],
-      "text_length": 1950,
+      "text_length": 1904,
       "rotation": 0
     },
     {
-      "physical_page": 95,
-      "label": "81",
+      "physical_page": 98,
+      "label": "84",
       "size": [
         595.28,
         841.89
       ],
       "first_lines": [
-        "using",
-        "cos(𝐡",
-        "𝑃",
-        "⊕𝐡"
+        "The published Theorem 2 gives a threshold-based quality condition for a valid returned",
+        "match. Every matched query relation has a supporting path with cosine similarity at least the",
+        "threshold 𝜃. Under the strict acceptance test in Equation 6.9, the average score of an accepted",
+        "mapping exceeds 𝜃 as well. This condition describes the semantic validation of returned evi-"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2251,
+      "text_length": 2260,
       "rotation": 0
     },
     {
-      "physical_page": 96,
-      "label": "82",
-      "size": [
-        595.28,
-        841.89
-      ],
-      "first_lines": [
-        "inal chunks remain available because extraction is a selective description of the evidence, and",
-        "somelinguisticorvisualdetailsmaylieoutsidethetriples.",
-        "Constructionandansweringprocessoverlappingcontent. Wereusecachedstatesfromcon-",
-        "structionandrecomputeselectedtokensfortheansweringcontext."
-      ],
-      "figures": [],
-      "tables": [],
-      "text_length": 1947,
-      "rotation": 0
-    },
-    {
-      "physical_page": 97,
-      "label": "83",
+      "physical_page": 99,
+      "label": "85",
       "size": [
         595.28,
         841.89
@@ -2800,52 +2841,70 @@
         "Figure 6.4: Graph features supplement attention in token recomputation scoring. The diagram"
       ],
       "tables": [],
-      "text_length": 1580,
-      "rotation": 0
-    },
-    {
-      "physical_page": 98,
-      "label": "84",
-      "size": [
-        595.28,
-        841.89
-      ],
-      "first_lines": [
-        "These comparisons measure how combining retrieval and caching changes answer quality and",
-        "processingtime.",
-        "6.7 Computational Cost",
-        "The published offline encoding cost is 𝑂(|𝒞|𝑑 𝑙2), with embedding dimension 𝑑 . Using"
-      ],
-      "figures": [],
-      "tables": [
-        "Table 6.1 preserves the published dataset statistics. MMQA includes"
-      ],
-      "text_length": 1819,
-      "rotation": 0
-    },
-    {
-      "physical_page": 99,
-      "label": "85",
-      "size": [
-        595.28,
-        841.89
-      ],
-      "first_lines": [
-        "on an Intel Xeon Gold 5220R CPU at 2.20 GHz and one NVIDIA A100-SXM4 GPU with 40",
-        "GB memory. The retrieval amount is set to five, text chunks use 256 tokens, and overlap is",
-        "32 tokens. HippoRAG2 uses Contriever for dense passage retrieval [103]; the other reported",
-        "embedding configurations use bge-base-en-v1.5. Similarity-based retrieval represents images"
-      ],
-      "figures": [],
-      "tables": [
-        "Table 6.2 reproduces the complete-system results. MGRAG has the highest value for all four"
-      ],
-      "text_length": 2346,
+      "text_length": 1343,
       "rotation": 0
     },
     {
       "physical_page": 100,
       "label": "86",
+      "size": [
+        595.28,
+        841.89
+      ],
+      "first_lines": [
+        "𝑞",
+        "Here 𝐺𝐹 is the graph feature of token 𝑡 for query 𝑞, and 𝑓(𝑢) and 𝑓(𝑣) are the features of the",
+        "𝑡",
+        "tripleendpoints. Thetoken-to-factassociationfollowstheentityandrelationtokenspansinthe"
+      ],
+      "figures": [],
+      "tables": [],
+      "text_length": 1827,
+      "rotation": 0
+    },
+    {
+      "physical_page": 101,
+      "label": "87",
+      "size": [
+        595.28,
+        841.89
+      ],
+      "first_lines": [
+        "andLLMhiddendimension𝑑 ,itsreportedonlineboundis",
+        "LLM",
+        "𝑂(𝑑",
+        "emb"
+      ],
+      "figures": [],
+      "tables": [
+        "Table 6.1 preserves the published dataset statistics. MMQA includes"
+      ],
+      "text_length": 2120,
+      "rotation": 0
+    },
+    {
+      "physical_page": 102,
+      "label": "88",
+      "size": [
+        595.28,
+        841.89
+      ],
+      "first_lines": [
+        "VanillaRAGisimplementedwithLangChainandFAISS[116]. TheGraphRAGimplemen-",
+        "tationisnano-graphrag[117],andtheremainingbaselinesystemsusetheirreleasedimplemen-",
+        "tations. TheprotocolselectshybridsearchforLightRAGandlocalsearchforGraphRAG.vLLM",
+        "accelerates the tested baseline systems, while MGRAG uses its graph-aware cache procedure."
+      ],
+      "figures": [],
+      "tables": [
+        "Table 6.2 reproduces the complete-system results. MGRAG has the highest value for all four"
+      ],
+      "text_length": 1942,
+      "rotation": 0
+    },
+    {
+      "physical_page": 103,
+      "label": "89",
       "size": [
         595.28,
         841.89
@@ -2864,8 +2923,8 @@
       "rotation": 0
     },
     {
-      "physical_page": 101,
-      "label": "87",
+      "physical_page": 104,
+      "label": "90",
       "size": [
         595.28,
         841.89
@@ -2882,8 +2941,8 @@
       "rotation": 0
     },
     {
-      "physical_page": 102,
-      "label": "88",
+      "physical_page": 105,
+      "label": "91",
       "size": [
         595.28,
         841.89
@@ -2900,8 +2959,8 @@
       "rotation": 0
     },
     {
-      "physical_page": 103,
-      "label": "89",
+      "physical_page": 106,
+      "label": "92",
       "size": [
         595.28,
         841.89
@@ -2918,8 +2977,8 @@
       "rotation": 0
     },
     {
-      "physical_page": 104,
-      "label": "90",
+      "physical_page": 107,
+      "label": "93",
       "size": [
         595.28,
         841.89
@@ -2938,8 +2997,8 @@
       "rotation": 0
     },
     {
-      "physical_page": 105,
-      "label": "91",
+      "physical_page": 108,
+      "label": "94",
       "size": [
         595.28,
         841.89
@@ -2952,35 +3011,34 @@
       ],
       "figures": [],
       "tables": [
-        "Table 6.5 preserves the MMQA cache-system comparison. MGRAG reports accuracy 0.7442",
         "Table 6.5: Cache-system comparison on MMQA, reproduced from published Table 6,"
       ],
-      "text_length": 1823,
+      "text_length": 1738,
       "rotation": 0
     },
     {
-      "physical_page": 106,
-      "label": "92",
+      "physical_page": 109,
+      "label": "95",
       "size": [
         595.28,
         841.89
       ],
       "first_lines": [
+        "path matching to 0.7442 with both components, while the total time changes from 4.1 to 4.3",
         "hours. Selectiverecomputationimprovesanswerqualityinthiscompositionwithanincreasein",
         "totaltime.",
-        "Section6.11comparesthesecomponentadditionswithintheHippoRAG2andVanillaRAG",
-        "pipelines."
+        "Section6.11comparesthesecomponentadditionswithintheHippoRAG2andVanillaRAG"
       ],
       "figures": [],
       "tables": [
         "Table 6.6: Module costs reproduced from published Table 5, p. 2489 [19]. Time is in minutes."
       ],
-      "text_length": 1970,
+      "text_length": 2061,
       "rotation": 0
     },
     {
-      "physical_page": 107,
-      "label": "93",
+      "physical_page": 110,
+      "label": "96",
       "size": [
         595.28,
         841.89
@@ -2996,12 +3054,12 @@
         "Table 6.7 change matching, coarse encoding, and pipeline composi-",
         "Table 6.8 retains the inverse ablations. Adding graph-aware KV recomputation to HippoRAG2"
       ],
-      "text_length": 1969,
+      "text_length": 1991,
       "rotation": 0
     },
     {
-      "physical_page": 108,
-      "label": "94",
+      "physical_page": 111,
+      "label": "97",
       "size": [
         595.28,
         841.89
@@ -3017,12 +3075,12 @@
         "Figure 6.5 reproduces the published parameter curves. The experiments vary the semantic"
       ],
       "tables": [],
-      "text_length": 1548,
+      "text_length": 1628,
       "rotation": 0
     },
     {
-      "physical_page": 109,
-      "label": "95",
+      "physical_page": 112,
+      "label": "98",
       "size": [
         595.28,
         841.89
@@ -3035,12 +3093,12 @@
       ],
       "figures": [],
       "tables": [],
-      "text_length": 1390,
+      "text_length": 1385,
       "rotation": 0
     },
     {
-      "physical_page": 110,
-      "label": "96",
+      "physical_page": 113,
+      "label": "99",
       "size": [
         595.28,
         841.89
@@ -3048,17 +3106,19 @@
       "first_lines": [
         "CHAPTER 7",
         "DISCUSSION",
-        "Our research progressed from knowledge-enriched representations to graph construction",
-        "fromtaskdataandpredictionwithoutmodelfine-tuning. Extendingretrievalbeyondclassifica-"
+        "Fromexistingknowledgestructures,weprogressedtotask-relatedgraphretrievalandthento",
+        "connectedtextualandmultimodalevidence. Thischapterdiscusseshowthesestructuralchoices"
       ],
       "figures": [],
-      "tables": [],
-      "text_length": 2135,
+      "tables": [
+        "Table 7.1 summarizes how the representation changes with the output requirements. Graph"
+      ],
+      "text_length": 2110,
       "rotation": 0
     },
     {
-      "physical_page": 111,
-      "label": "97",
+      "physical_page": 114,
+      "label": "100",
       "size": [
         595.28,
         841.89
@@ -3071,15 +3131,14 @@
       ],
       "figures": [],
       "tables": [
-        "Table 7.1: The roles of structure across the four studies. The entries summarize the methods in",
-        "Table 7.1 summarizes how the representation changes with the output requirements. Graph"
+        "Table 7.1: The roles of structure across the four studies. The entries summarize the methods in"
       ],
-      "text_length": 2207,
+      "text_length": 2140,
       "rotation": 0
     },
     {
-      "physical_page": 112,
-      "label": "98",
+      "physical_page": 115,
+      "label": "101",
       "size": [
         595.28,
         841.89
@@ -3092,48 +3151,48 @@
       ],
       "figures": [],
       "tables": [],
-      "text_length": 1955,
+      "text_length": 2239,
       "rotation": 0
     },
     {
-      "physical_page": 113,
-      "label": "99",
+      "physical_page": 116,
+      "label": "102",
       "size": [
         595.28,
         841.89
       ],
       "first_lines": [
-        "The assessment rule follows the output being evaluated. GORAG’s accuracy requires the",
-        "predicted class to match the gold label. AGRAG’s QA accuracy uses model judgments scored",
-        "0,0.5,or1,whileitsclassificationaccuracyuseslabelcorrectness. Itssource-definedROUGE-",
-        "L quantity divides longest-common-subsequence length by generated-answer length. MGRAG"
+        "The AGRAG ablations show why coverage and faithfulness must be considered together.",
+        "Without hybrid passages, the generator can produce supported claims while omitting required",
+        "information. Graph connectivity helps organize facts, while passages preserve context that ex-",
+        "tractionorsubgraphselectioncanomit."
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2564,
+      "text_length": 2476,
       "rotation": 0
     },
     {
-      "physical_page": 114,
-      "label": "100",
+      "physical_page": 117,
+      "label": "103",
       "size": [
         595.28,
         841.89
       ],
       "first_lines": [
-        "A useful structure must preserve the relationships needed for the task. Connectivity identi-",
-        "fiesavailablelinks,semanticmatchingcheckstheircorrespondencetoaquery,andsupervision",
-        "determines the required annotation category. The hyper-relational study examines how graph",
-        "transformationcanaltertheserelationshipsbeforeprediction."
+        "7.5 Error Propagation Across Structural Decisions",
+        "Errors propagate differently depending on where structure enters the pipeline. An incorrect",
+        "KGLink entity link changes the descriptions offered to the encoder for a table. In GORAG, an",
+        "incorrectpredictedlabelcanbecomeanassociationavailabletolaterqueries. AGRAGreusesa"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2221,
+      "text_length": 1895,
       "rotation": 0
     },
     {
-      "physical_page": 115,
-      "label": "101",
+      "physical_page": 118,
+      "label": "104",
       "size": [
         595.28,
         841.89
@@ -3142,16 +3201,16 @@
         "CHAPTER 8",
         "CONCLUSION AND FUTURE DIRECTIONS",
         "8.1 Conclusion",
-        "Inthisthesis,weinvestigatedhowexplicitknowledgestructuressupportlanguage-modelpredic-"
+        "We investigated how explicit knowledge structures support model prediction and reasoning,"
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2119,
+      "text_length": 2082,
       "rotation": 0
     },
     {
-      "physical_page": 116,
-      "label": "102",
+      "physical_page": 119,
+      "label": "105",
       "size": [
         595.28,
         841.89
@@ -3168,8 +3227,8 @@
       "rotation": 0
     },
     {
-      "physical_page": 117,
-      "label": "103",
+      "physical_page": 120,
+      "label": "106",
       "size": [
         595.28,
         841.89
@@ -3182,12 +3241,12 @@
       ],
       "figures": [],
       "tables": [],
-      "text_length": 2799,
+      "text_length": 2796,
       "rotation": 0
     },
     {
-      "physical_page": 118,
-      "label": "104",
+      "physical_page": 121,
+      "label": "107",
       "size": [
         595.28,
         841.89
@@ -3196,16 +3255,16 @@
         "[13] Y.Wangetal.,“GORAG:Graph-basedonlineretrievalaugmentedgenerationfordynamicfew-",
         "shotsocialmediatextclassification,”inProceedingsoftheACMWebConference2026,Associa-",
         "tionforComputingMachinery,2026,pp.9148–9159.DOI:10.1145/3774904.3793011",
-        "(cit.onpp.2,7,9,10,14,16,38–40,50–52)."
+        "(cit.onpp.2,7,9,10,14,16,39–41,51–53)."
       ],
       "figures": [],
       "tables": [],
-      "text_length": 3155,
+      "text_length": 3152,
       "rotation": 0
     },
     {
-      "physical_page": 119,
-      "label": "105",
+      "physical_page": 122,
+      "label": "108",
       "size": [
         595.28,
         841.89
@@ -3222,8 +3281,8 @@
       "rotation": 0
     },
     {
-      "physical_page": 120,
-      "label": "106",
+      "physical_page": 123,
+      "label": "109",
       "size": [
         595.28,
         841.89
@@ -3236,12 +3295,12 @@
       ],
       "figures": [],
       "tables": [],
-      "text_length": 3350,
+      "text_length": 3355,
       "rotation": 0
     },
     {
-      "physical_page": 121,
-      "label": "107",
+      "physical_page": 124,
+      "label": "110",
       "size": [
         595.28,
         841.89
@@ -3258,8 +3317,8 @@
       "rotation": 0
     },
     {
-      "physical_page": 122,
-      "label": "108",
+      "physical_page": 125,
+      "label": "111",
       "size": [
         595.28,
         841.89
@@ -3276,8 +3335,8 @@
       "rotation": 0
     },
     {
-      "physical_page": 123,
-      "label": "109",
+      "physical_page": 126,
+      "label": "112",
       "size": [
         595.28,
         841.89
@@ -3286,7 +3345,7 @@
         "[90] R. Wang et al., “Sudowoodo: Contrastive self-supervised learning for multi-purpose data inte-",
         "grationandpreparation,”arXivpreprintarXiv:2207.04122,2022(cit.onp.33).",
         "[91] P. He et al., “Deberta: Decoding-enhanced bert with disentangled attention,” arXiv preprint",
-        "arXiv:2006.03654,2020(cit.onp.34)."
+        "arXiv:2006.03654,2020(cit.onp.35)."
       ],
       "figures": [],
       "tables": [],
@@ -3294,17 +3353,17 @@
       "rotation": 0
     },
     {
-      "physical_page": 124,
-      "label": "110",
+      "physical_page": 127,
+      "label": "113",
       "size": [
         595.28,
         841.89
       ],
       "first_lines": [
         "[107] L. Liu et al., “Mixrag: Mixture-of-experts retrieval-augmented generation for textual graph un-",
-        "derstandingandquestionanswering,”arXivpreprintarXiv:2509.21391,2025(cit.onp.62).",
+        "derstandingandquestionanswering,”arXivpreprintarXiv:2509.21391,2025(cit.onp.63).",
         "[108] circlemind-ai. “Fast-graphrag.” (2025), [Online]. Available: https://github.com/",
-        "circlemind-ai/fast-graphrag(cit.onp.62)."
+        "circlemind-ai/fast-graphrag(cit.onp.63)."
       ],
       "figures": [],
       "tables": [],
@@ -3312,15 +3371,15 @@
       "rotation": 0
     },
     {
-      "physical_page": 125,
-      "label": "111",
+      "physical_page": 128,
+      "label": "114",
       "size": [
         595.28,
         841.89
       ],
       "first_lines": [
         "[124] M. Leordeanu et al., “An integer projected fixed point method for graph matching and map in-",
-        "ference,”Advancesinneuralinformationprocessingsystems,vol.22,2009(cit.onp.87).",
+        "ference,”Advancesinneuralinformationprocessingsystems,vol.22,2009(cit.onp.90).",
         "[125] J.Tangetal.,“Robustattributedgraphalignmentviajointstructurelearningandoptimaltrans-",
         "port,” in 2023 IEEE 39th International Conference on Data Engineering (ICDE), IEEE, 2023,"
       ],
@@ -3332,82 +3391,82 @@
   ],
   "fonts_by_character_count": [
     {
-      "font": "OAOLUD+TeXGyreTermes-Regular",
+      "font": "FRFPSC+TeXGyreTermes-Regular",
       "size_pdf_points": 11.96,
-      "characters": 162742
+      "characters": 168070
     },
     {
-      "font": "OAOLUD+TeXGyreTermes-Regular",
+      "font": "FRFPSC+TeXGyreTermes-Regular",
       "size_pdf_points": 10.91,
-      "characters": 24965
+      "characters": 24922
     },
     {
-      "font": "HQWCSM+TeXGyreTermes-Italic",
+      "font": "CREMSK+TeXGyreTermes-Italic",
       "size_pdf_points": 10.91,
       "characters": 7653
     },
     {
-      "font": "GJTDSV+TeXGyreTermes-Bold",
+      "font": "UUXXDD+TeXGyreTermes-Bold",
       "size_pdf_points": 14.35,
       "characters": 2342
     },
     {
-      "font": "GJTDSV+TeXGyreTermes-Bold",
+      "font": "UUXXDD+TeXGyreTermes-Bold",
       "size_pdf_points": 17.22,
       "characters": 2233
     },
     {
-      "font": "DJMMFP+TeXGyreCursor-Regular",
+      "font": "AKAAJI+XITSMath-Regular",
+      "size_pdf_points": 11.96,
+      "characters": 1798
+    },
+    {
+      "font": "XOLDBC+TeXGyreCursor-Regular",
       "size_pdf_points": 11.77,
       "characters": 1693
     },
     {
-      "font": "UWYOZO+XITSMath-Regular",
-      "size_pdf_points": 11.96,
-      "characters": 1375
-    },
-    {
-      "font": "GJTDSV+TeXGyreTermes-Bold",
+      "font": "UUXXDD+TeXGyreTermes-Bold",
       "size_pdf_points": 10.91,
       "characters": 731
     },
     {
-      "font": "OAOLUD+TeXGyreTermes-Regular",
+      "font": "AKAAJI+XITSMath-Regular",
+      "size_pdf_points": 8.97,
+      "characters": 667
+    },
+    {
+      "font": "FRFPSC+TeXGyreTermes-Regular",
       "size_pdf_points": 15.67,
       "characters": 652
     },
     {
-      "font": "HQWCSM+TeXGyreTermes-Italic",
+      "font": "CREMSK+TeXGyreTermes-Italic",
       "size_pdf_points": 11.96,
       "characters": 641
     },
     {
-      "font": "OAOLUD+TeXGyreTermes-Regular",
+      "font": "FRFPSC+TeXGyreTermes-Regular",
       "size_pdf_points": 15.56,
       "characters": 512
     },
     {
-      "font": "OAOLUD+TeXGyreTermes-Regular",
+      "font": "FRFPSC+TeXGyreTermes-Regular",
       "size_pdf_points": 14.31,
       "characters": 448
     },
     {
-      "font": "OAOLUD+TeXGyreTermes-Regular",
+      "font": "FRFPSC+TeXGyreTermes-Regular",
       "size_pdf_points": 11.84,
       "characters": 442
     },
     {
-      "font": "UWYOZO+XITSMath-Regular",
-      "size_pdf_points": 8.97,
-      "characters": 437
-    },
-    {
-      "font": "OAOLUD+TeXGyreTermes-Regular",
+      "font": "FRFPSC+TeXGyreTermes-Regular",
       "size_pdf_points": 20.02,
       "characters": 374
     },
     {
-      "font": "OAOLUD+TeXGyreTermes-Regular",
+      "font": "FRFPSC+TeXGyreTermes-Regular",
       "size_pdf_points": 11.74,
       "characters": 348
     },
@@ -3417,24 +3476,29 @@
       "characters": 332
     },
     {
-      "font": "OAOLUD+TeXGyreTermes-Regular",
+      "font": "FRFPSC+TeXGyreTermes-Regular",
       "size_pdf_points": 15.71,
       "characters": 326
     },
     {
-      "font": "OAOLUD+TeXGyreTermes-Regular",
+      "font": "FRFPSC+TeXGyreTermes-Regular",
       "size_pdf_points": 16.17,
       "characters": 322
     },
     {
-      "font": "GJTDSV+TeXGyreTermes-Bold",
+      "font": "UUXXDD+TeXGyreTermes-Bold",
       "size_pdf_points": 11.96,
       "characters": 305
     },
     {
-      "font": "OAOLUD+TeXGyreTermes-Regular",
+      "font": "FRFPSC+TeXGyreTermes-Regular",
       "size_pdf_points": 11.04,
       "characters": 300
+    },
+    {
+      "font": "FRFPSC+TeXGyreTermes-Regular",
+      "size_pdf_points": 8.97,
+      "characters": 294
     },
     {
       "font": "AAAAAC+TimesNewRomanPSMT",
@@ -3452,7 +3516,7 @@
       "characters": 238
     },
     {
-      "font": "OAOLUD+TeXGyreTermes-Regular",
+      "font": "FRFPSC+TeXGyreTermes-Regular",
       "size_pdf_points": 14.34,
       "characters": 224
     },
@@ -3462,12 +3526,12 @@
       "characters": 213
     },
     {
-      "font": "OAOLUD+TeXGyreTermes-Regular",
+      "font": "FRFPSC+TeXGyreTermes-Regular",
       "size_pdf_points": 15.57,
       "characters": 204
     },
     {
-      "font": "OAOLUD+TeXGyreTermes-Regular",
+      "font": "FRFPSC+TeXGyreTermes-Regular",
       "size_pdf_points": 16.39,
       "characters": 202
     },
@@ -3475,11 +3539,6 @@
       "font": "AAAAAE+TimesNewRomanPS-BoldMT",
       "size_pdf_points": 7.75,
       "characters": 187
-    },
-    {
-      "font": "OAOLUD+TeXGyreTermes-Regular",
-      "size_pdf_points": 8.97,
-      "characters": 175
     }
   ],
   "text_outside_approx_25mm_body": []

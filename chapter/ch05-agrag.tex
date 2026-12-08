@@ -1,11 +1,11 @@
 \chapter{Connected Evidence Selection for Language Models with AGRAG}
 \label{ch:agrag}
 
-This chapter is based on \emph{AGRAG: Advanced Graph-based Retrieval-Augmented Generation for LLMs}, published at ICDE 2026~\cite{agrag-paper}. We propose AGRAG to construct a graph from a text corpus and retrieve connected facts with supporting passages. Query-conditioned graph influence, semantic edge costs, and neighborhood expansion collect evidence beyond the initially mapped facts.
+This chapter studies connected evidence retrieval for large language models (LLMs), based on \emph{AGRAG: Advanced Graph-based Retrieval-Augmented Generation for LLMs}, published at ICDE 2026~\cite{agrag-paper}. We propose AGRAG to construct a graph from a text corpus and retrieve connected facts with supporting passages. Query-conditioned graph influence, semantic edge costs, and neighborhood expansion collect evidence beyond the initially mapped facts.
 
 \section{Research Problem and Evidence Requirements}
 \label{sec:agrag:problem}
-GORAG uses relationships extracted from task data to retrieve candidate classes. For question answering and generation, the retrieved structure must provide facts that jointly support the answer. A question can require information from several parts of a corpus, and a summary can need multiple complementary facts. Independently retrieved passages may repeat one fact or leave the relationships between different facts implicit. A graph records these relationships, but retrieval must still select a subgraph that contains enough information for the answer.
+GORAG uses relationships extracted from task data to retrieve candidate classes. For question answering (QA) and generation, the retrieved structure must provide facts that jointly support the answer. A question can require information from several parts of a corpus, and a summary can need multiple complementary facts. Independently retrieved passages may repeat one fact or leave the relationships between different facts implicit. A graph records these relationships, but retrieval must still select a subgraph that contains enough information for the answer.
 
 To address these evidence requirements, we propose AGRAG to select connected facts using query relevance and graph influence. Statistical extraction determines the entity vocabulary, semantic costs rank connections, and neighborhood expansion adds facts around the query anchors. A hybrid passage channel supplies context omitted by the graph representation.
 
@@ -31,7 +31,7 @@ AGRAG separates data preparation, graph retrieval, and hybrid retrieval. Data pr
 
 Corpus indexing performs chunking, entity and relation extraction, passage linking, and dense and sparse indexing. Query processing maps the question to facts, computes influence scores and edge costs, expands the evidence subgraph, and retrieves hybrid passages.
 
-The statistical component replaces the entity extraction step used in the compared graph pipelines. Language models remain involved in relation extraction, filtering raw mapped triples, and generating answers. The entity-extraction ablation changes the nodes supplied to subsequent relation extraction and retrieval.
+The statistical component replaces the entity extraction step used in the compared graph pipelines. LLMs remain involved in relation extraction, filtering raw mapped triples, and generating answers. The entity-extraction ablation changes the nodes supplied to subsequent relation extraction and retrieval.
 
 \subsection{Chunking and statistical entity extraction}
 The corpus is split into overlapping text chunks,
@@ -60,16 +60,16 @@ Statistical extraction selects strings present in the corpus. Term frequency doe
 Shared entities connect passages in the graph. These links are useful when the extracted strings identify compatible entities across their occurrences; ambiguous mentions can instead create misleading connections.
 
 \subsection{Relations, passage nodes, and synonyms}
-For each chunk, the language model receives the selected entity set and the chunk text, and extracts relations,
+For each chunk, an LLM receives the selected entity set and the chunk text, and extracts relations,
 \begin{equation}
 \mathcal{E}_t=\operatorname{LLM}(\mathcal{V}_t,t,p_{\mathrm{re}}).
 \label{eq:agrag:relations}
 \end{equation}
-Here $\mathcal E_t$ is the set of relations extracted from chunk $t$, $\mathcal V_t$ is its entity set, and prompt $p_{\mathrm{re}}$ asks the language model for relations between those entities. The resulting entity--relation--entity triples provide the graph's factual edges. Statistical extraction selects entity candidates from observed terms. The model then extracts relations conditioned on those candidates and their context.
+Here $\mathcal E_t$ is the set of relations extracted from chunk $t$, $\mathcal V_t$ is its entity set, and prompt $p_{\mathrm{re}}$ asks the LLM for relations between those entities. The resulting entity--relation--entity triples provide the graph's factual edges. Statistical extraction selects entity candidates from observed terms. The model then extracts relations conditioned on those candidates and their context.
 
 Chunks are also inserted as passage nodes. A \textit{Contains} edge connects a passage to an entity extracted from it. These links preserve the association between the symbolic representation and the source chunk. They also allow paths to cross passages through shared entities. Passage nodes retain context shared by several extracted facts.
 
-The graph includes synonym edges between entity nodes whose embedding similarity exceeds a threshold $\varphi$. Such an edge expresses an embedding-based correspondence between strings. It permits retrieval to connect different expressions that would otherwise form separate nodes. Extracted relations come from the language model's reading of a chunk, whereas synonym edges come from a similarity test.
+The graph includes synonym edges between entity nodes whose embedding similarity exceeds a threshold $\varphi$. Such an edge expresses an embedding-based correspondence between strings. It permits retrieval to connect different expressions that would otherwise form separate nodes. Extracted relations come from the LLM's reading of a chunk, whereas synonym edges come from a similarity test.
 
 AGRAG additionally introduces a pseudo node linked to passage nodes. The reported cost of each pseudo edge is 10. This connection gives the graph a route between otherwise disconnected portions while penalizing its use relative to semantically relevant factual edges. Pseudo edges provide connectivity between passages without asserting a factual relation.
 
@@ -192,7 +192,7 @@ For classification, the retrieval interface is adapted to return candidate label
 
 \section{Computational Properties}
 \label{sec:agrag:complexity}
-AGRAG's work is distributed across corpus indexing and query processing. Statistical extraction and passage-link construction operate over the corpus. Query processing includes triple mapping, filtering, graph propagation, subgraph selection, hybrid retrieval, and generation. Language-model calls contribute to relation extraction during indexing and to filtering and answer generation online.
+AGRAG's work is distributed across corpus indexing and query processing. Statistical extraction and passage-link construction operate over the corpus. Query processing includes triple mapping, filtering, graph propagation, subgraph selection, hybrid retrieval, and generation. LLM calls contribute to relation extraction during indexing and to filtering and answer generation online.
 
 The source's graph-operation analysis assigns $O(|\mathcal{V}||\mathcal{T}_c|)$ time to entity extraction and passage association, where $\mathcal V$ is the graph node set and $\mathcal T_c$ the chunk collection. Graph propagation is expressed in terms of node and edge counts, and semantic edge weighting visits the indexed edges. The Mehlhorn-based initial tree stage~\cite{agrag-mehlhorn1988faster} is reported with $O(|\mathcal{E}|+|\mathcal{V}|\log|\mathcal{V}|)$ complexity, where $\mathcal E$ is the graph edge set. Expansion additionally depends on the selected subgraph and its neighborhood. These expressions characterize graph operations; the measured end-to-end results include model inference under the experimental configuration.
 
@@ -262,7 +262,7 @@ On WOS and IFS-Rel, AGRAG reports querying times of 132 and 124 minutes and inpu
 
 \subsection{Component ablations}
 \input{chapter/tables/agrag-ablation}
-The ablation compares hybrid retrieval alone, language-model entity extraction, graph retrieval without hybrid context, an initial tree without MCMI expansion, and retrieval without the raw-triplet filtering step.
+The ablation compares hybrid retrieval alone, LLM entity extraction, graph retrieval without hybrid context, an initial tree without MCMI expansion, and retrieval without the raw-triplet filtering step.
 
 The hybrid-only variant has Novel creative-generation faithfulness 0.491, accuracy 0.322, and coverage 0.378. Full AGRAG reports 0.513, 0.339, and 0.386. For Novel contextual summarization, hybrid-only coverage and accuracy are 0.739 and 0.522, compared with 0.778 and 0.643 for the complete system. Adding graph retrieval improves creative-generation scores and summarization accuracy.
 

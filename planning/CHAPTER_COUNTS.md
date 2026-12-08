@@ -4,16 +4,16 @@ Entry: `main.tex`; PDF: `thesis.pdf`. Counts use TeXcount, including prose in th
 
 | Chapter | Narrative | Headings | Captions | Total non-cell English words | Printed pages | Pages |
 |---|---:|---:|---:|---:|---|---:|
-| 1. Introduction | 2,190 | 54 | 28 | 2,272 | 1–8 | 8 |
-| 2. Background and Related Work | 4,264 | 57 | 83 | 4,404 | 9–22 | 14 |
-| 3. Knowledge-enriched Table Understanding with KGLink | 3,256 | 88 | 234 | 3,578 | 23–37 | 15 |
-| 4. Adaptive Graph Retrieval for Dynamic Classification with GORAG | 3,017 | 73 | 333 | 3,423 | 38–52 | 15 |
-| 5. Connected Evidence Selection for Language Models with AGRAG | 3,384 | 90 | 314 | 3,788 | 53–72 | 20 |
-| 6. Semantic Graph Matching for Multimodal Reasoning with MGRAG | 4,352 | 116 | 374 | 4,842 | 73–95 | 23 |
-| 7. Discussion | 1,282 | 31 | 47 | 1,360 | 96–100 | 5 |
-| 8. Conclusion and Future Directions | 531 | 20 | 0 | 551 | 101–102 | 2 |
-| **Total** | **22,276** | **529** | **1413** | **24,218** | **1–102** | **102** |
+| 1. Introduction | 2,212 | 54 | 28 | 2,294 | 1–8 | 8 |
+| 2. Background and Related Work | 4,289 | 57 | 83 | 4,429 | 9–22 | 14 |
+| 3. Knowledge-enriched Table Understanding with KGLink | 3,431 | 88 | 259 | 3,778 | 23–38 | 16 |
+| 4. Adaptive Graph Retrieval for Dynamic Classification with GORAG | 3,169 | 73 | 333 | 3,575 | 39–53 | 15 |
+| 5. Connected Evidence Selection for Language Models with AGRAG | 3,705 | 90 | 314 | 4,109 | 54–74 | 21 |
+| 6. Semantic Graph Matching for Multimodal Reasoning with MGRAG | 4,640 | 116 | 381 | 5,137 | 75–98 | 24 |
+| 7. Discussion | 1,263 | 31 | 47 | 1,341 | 99–103 | 5 |
+| 8. Conclusion and Future Directions | 526 | 20 | 0 | 546 | 104–105 | 2 |
+| **Total** | **23,235** | **529** | **1445** | **25,209** | **1–105** | **105** |
 
-Abstract: 213 English words (limit 300). PDF: 125 pages, comprising 14 preliminary pages, 102 body pages and 9 reference pages. Prose, headings and captions are kept separate from numeric table cells and bibliography entries. The current prose-editing review is indexed in `planning/STYLE_AUDIT.md`.
+Abstract: 278 English words (limit 300). PDF: 128 pages, comprising 14 preliminary pages, 105 body pages and 9 reference pages. Prose, headings and captions are kept separate from numeric table cells and bibliography entries. The current prose-editing review is indexed in `planning/STYLE_AUDIT.md`.
 
-PDF SHA-256: `11951828b2f94db09b2b8ceefb5c0b61c3bb30ab4a388a20b86ecec2ac556d82`. Machine-readable counts: `planning/qa/final/chapter-counts.json`; raw counter output: `planning/qa/texcount.txt`.
+PDF SHA-256: `6990eb3957aec7bd4ef3b99b1de276a0026b2a508ad9c5a76fb21ebd6713cf23`. Machine-readable counts: `planning/qa/final/chapter-counts.json`; raw counter output: `planning/qa/texcount.txt`.

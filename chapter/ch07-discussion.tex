@@ -1,18 +1,18 @@
 \chapter{Discussion}
 \label{ch:discussion}
 
-Our research progressed from knowledge-enriched representations to graph construction from task data and prediction without model fine-tuning. Extending retrieval beyond classification introduced requirements for evidence coverage, multimodal correspondence, and context-processing efficiency. This chapter discusses how these requirements shape the construction and use of knowledge structures.
+From existing knowledge structures, we progressed to task-related graph retrieval and then to connected textual and multimodal evidence. This chapter discusses how these structural choices shape model reasoning and context processing.
 
 \section{From Knowledge Enrichment to Task-driven Retrieval}
 \label{sec:discussion:pipeline}
-KGLink uses the semantic information already represented in an external knowledge graph. Graph processing filters linked entities and selects candidate types and feature descriptions before the encoder reads the table. Supervised training learns how these descriptions correspond to annotation labels. The method therefore depends on both the coverage of the external graph and the labeled data available for learning the annotation vocabulary.
+KGLink uses the semantic information already represented in an external knowledge graph (KG). Graph processing filters linked entities and selects candidate types and feature descriptions before the encoder reads the table. The selected descriptions complement the table values, and contextual type-representation learning relates them to the annotation vocabulary. Structure supplies semantic connections absent from the table itself.
 
-GORAG changes the source of the structure and the way the system adapts. Support examples supply keyword--label associations, and later observations expand the index. A large language model uses retrieved labels and their descriptions for classification without task-specific parameter updates. New knowledge enters the graph, allowing the system to incorporate evolving labels and vocabulary without relying on a predefined external knowledge graph.
+GORAG constructs relationships specific to a task and uses them to define the retrieval index. Support examples supply keyword--label associations, and later observations expand the index. A large language model (LLM) uses the retrieved labels and their descriptions for classification. Connecting query keywords selects categories from their shared graph context, while online updates make newly observed associations available to later queries.
 
-The required retrieval output becomes richer when moving from classification to generation. Candidate labels constrain a classification decision, while an answer can require several facts and their explanations. AGRAG selects connected facts from a reusable corpus graph and adds source passages to improve information coverage. This makes both the relationships among facts and their original context available to the generator.
+The required retrieval output becomes richer when moving from classification to question answering (QA) and generation. Candidate labels constrain a classification decision, while an answer can require several facts and their explanations. AGRAG selects connected facts from a reusable corpus graph and adds source passages to improve information coverage. This makes both the relationships among facts and their original context available to the generator.
 
 \begin{samepage}
-For multimodal retrieval, MGRAG addresses the additional need to select and match evidence for each question. The question determines which details to extract from text and images, and semantic matching checks whether evidence paths express the requested relations. Matching controls whether another chunk is processed, while graph features guide the recomputation of cached token states for answering.\par
+For multimodal retrieval, MGRAG addresses the additional need to select and match evidence for each question. The question determines which details to extract from text and images, and semantic matching checks whether evidence paths express the requested relations. Matching controls whether another chunk is processed, while graph features guide selective key-value (KV) cache recomputation for answering.\par
 \end{samepage}
 
 \begin{table}[tbp]
@@ -23,7 +23,7 @@ For multimodal retrieval, MGRAG addresses the additional need to select and matc
 \toprule
 Study & Structure source & Selected or represented evidence & Model role\\
 \midrule
-KGLink & Existing knowledge graph and table links & Candidate types and graph-derived column features & Fine-tuned table encoding and type prediction\\
+KGLink & Existing KG and table links & Candidate types and graph-derived column features & Column encoding and type prediction\\
 GORAG & Labeled examples and prescribed online updates & Connected keyword--label evidence and candidate labels & Label-description generation and classification\\
 AGRAG & Corpus terms, extracted relations, and passage links & Query-conditioned connected subgraph and hybrid passages & Relation extraction, filtering, and generation\\
 MGRAG & Query and ranked multimodal chunks & Semantic path matches, original chunks, and graph features & Query-aware extraction, QA, and selective KV recomputation\\
@@ -35,7 +35,7 @@ Table~\ref{tab:discussion:roles} summarizes how the representation changes with 
 
 \section{Static, Online, and Query-dependent Structures}
 \label{sec:discussion:adaptation}
-The transition away from a predefined knowledge graph introduces a choice about when to construct and update the replacement structure. KGLink reuses an external graph and adapts evidence selection to each table. Its supervised encoder learns how to use the selected descriptions.
+The studies differ in when structure becomes available and how it changes with the input. KGLink reuses an external graph and selects descriptions according to the entities and relationships in each table.
 
 GORAG updates a task index as labels and text arrive. Associations from earlier predictions become available to later queries, so classification performance depends on the sequence of index states.
 
@@ -49,7 +49,7 @@ GORAG's online updates respond to changes in the task's data, while AGRAG's quer
 \label{sec:discussion:cost}
 The relevant quality criterion follows the task. A column representation must support the expected type label. Classification retrieval must retain the correct candidate label. Generation requires both sufficient answer coverage and support for the claims produced. Cache reuse must preserve answer quality while reducing processing cost.
 
-Table~\ref{tab:discussion:controls} compares the main experimental conditions. KGLink evaluates a trained encoder; the other studies evaluate generative pipelines with different backbones. Shared datasets also have different supervision and update protocols. GORAG's WOS and IFS-Rel experiments accumulate labels and prediction-derived keyword--label associations over rounds, whereas AGRAG indexes one training passage per label for classification.
+Table~\ref{tab:discussion:controls} compares the main experimental conditions. KGLink evaluates a trained encoder; the other studies evaluate generative pipelines with different backbones. Shared datasets also have different supervision and update protocols. GORAG's WOS and IFS-Rel experiments accumulate labels and prediction-derived keyword--label associations over rounds, whereas AGRAG indexes one training passage per label for classification. MGRAG also measures time to first token (TTFT).
 
 \begin{table}[tbp]
 \centering\small

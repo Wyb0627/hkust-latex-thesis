@@ -1,0 +1,80 @@
+page,stable_id,section,title,estimated_seconds,actual_round_1_seconds,actual_round_2_seconds,rehearsal_notes
+1,S01,Opening,Structural Augmented Reasoning for Language Models,21,,,
+2,BG01,Opening,Background,45,,,
+3,BG02,Opening,Background,49,,,
+4,BG03,Opening,Background: RAG,45,,,
+5,BG04,Opening,Background: KG,51,,,
+6,BG05,Opening,Background: KG,55,,,
+7,S02,Opening,Background,45,,,
+8,S06,Opening,Background,40,,,
+9,S07,Opening,Research timeline,50,,,
+10,S08,Opening,Research Overview,46,,,
+11,S11,Opening,KGLink,13,,,
+12,S12,KGLink,KGLink · Motivation,63,,,
+13,S13,KGLink,KGLink · Motivation,41,,,
+14,S14,KGLink,KGLink · Motivation,44,,,
+15,S15,KGLink,KGLink · Methodology,56,,,
+16,S16,KGLink,KGLink · Methodology,41,,,Point to the candidate set on the paper figure before returning to the two Jordans.
+17,S17,KGLink,KGLink · Methodology,49,,,
+18,S18,KGLink,KGLink · Methodology,42,,,
+19,S19,KGLink,KGLink · Methodology,46,,,
+20,S20,KGLink,KGLink · Methodology,51,,,Point to the two loss terms before explaining the learned weights.
+21,S21,KGLink,KGLink · Experiments,29,,,
+22,S22,KGLink,KGLink · Experiments,32,,,
+23,KGR,KGLink,KGLink · Experiments,41,,,Point to key rows or columns. Do not read every cell.
+24,S23,KGLink,KGLink · Experiments,42,,,
+25,S24,KGLink,GORAG,38,,,
+26,S25,GORAG,GORAG · Motivation,43,,,
+27,S26,GORAG,GORAG · Motivation,39,,,
+28,S27,GORAG,GORAG · Methodology,54,,,"Trace the top path for retrieval, then the bottom path for prediction and graph update."
+29,S28,GORAG,GORAG · Methodology,41,,,
+30,S29,GORAG,GORAG · Methodology,47,,,
+31,S30,GORAG,GORAG · Methodology,43,,,Point to the two known keywords and to Elite before showing the next diagram.
+32,S31,GORAG,GORAG · Methodology,50,,,Trace the path from one red keyword to the other through Fraud.
+33,S32,GORAG,GORAG · Methodology,45,,,
+34,S33,GORAG,GORAG · Methodology,36,,,
+35,S34,GORAG,GORAG · Experiments,33,,,
+36,S35,GORAG,GORAG · Experiments,43,,,
+37,GOR,GORAG,GORAG · Experiments,38,,,Point to key rows or columns. Do not read every cell.
+38,S36,GORAG,GORAG · Experiments,47,,,
+39,S37,GORAG,GORAG · Experiments,33,,,
+40,S38,GORAG,AGRAG,38,,,
+41,S39,AGRAG,AGRAG · Motivation,48,,,"Point to the initial connection, then to blood vessels and lymph nodes."
+42,S40,AGRAG,AGRAG · Motivation,49,,,
+43,S41,AGRAG,AGRAG · Methodology,56,,,
+44,S42,AGRAG,AGRAG · Methodology,46,,,
+45,S43,AGRAG,AGRAG · Methodology,39,,,Point to the five candidate triples and show where the retained anchors enter the diagram.
+46,S44,AGRAG,AGRAG · Methodology,49,,,
+47,S45,AGRAG,AGRAG · Methodology,49,,,Point to the numerator and the two endpoint scores before moving on.
+48,S46,AGRAG,AGRAG · Methodology,61,,,Point to the neighbor example and the decision rule. Do not read the equation aloud.
+49,S47,AGRAG,AGRAG · Methodology,45,,,Trace the graph branch and the passage branch before showing where they meet.
+50,S48,AGRAG,AGRAG · Experiments,31,,,
+51,S49,AGRAG,AGRAG · Experiments,54,,,Pause between the Novel and Medical groups to let the audience compare the bars.
+52,AGR,AGRAG,AGRAG · Experiments,35,,,Point to key rows or columns. Do not read every cell.
+53,S50,AGRAG,AGRAG · Experiments,50,,,
+54,S51,AGRAG,AGRAG · Experiments,37,,,
+55,S52,AGRAG,MGRAG,41,,,
+56,S53,MGRAG,MGRAG · Motivation,54,,,
+57,S54,MGRAG,MGRAG · Motivation,48,,,
+58,S55,MGRAG,MGRAG · Motivation,46,,,
+59,S56,MGRAG,MGRAG · Methodology,56,,,
+60,S57,MGRAG,MGRAG · Methodology,51,,,Point to the caption used for ranking and distinguish it from the image used for extraction.
+61,S58,MGRAG,MGRAG · Methodology,51,,,Trace the three relations on the example query graph.
+62,S59,MGRAG,MGRAG · Methodology,47,,,Point to the ranked chunks and the graph as it grows.
+63,S60,MGRAG,MGRAG · Methodology,55,,,
+64,S61,MGRAG,MGRAG · Methodology,49,,,
+65,S62,MGRAG,MGRAG · Methodology,48,,,
+66,S63,MGRAG,MGRAG · Methodology,58,,,Point to each of the three terms in order.
+67,S64,MGRAG,MGRAG · Experiments,30,,,
+68,S65,MGRAG,MGRAG · Experiments,41,,,"Compare the bars for MMQA, Web, and Wiki before showing the original table."
+69,MGR,MGRAG,MGRAG · Experiments,43,,,Point to key rows or columns. Do not read every cell.
+70,S66,MGRAG,MGRAG · Experiments,50,,,Point out the two separate rows for fixed graph size and VanillaRAG retrieval.
+71,S67,MGRAG,MGRAG · Experiments,57,,,Point to time to first token and total time as two separate columns.
+72,S68,MGRAG,MGRAG · Summary,41,,,
+73,S69,Closing,Discussion,57,,,Point to the two query-specific rows together when returning to the research timeline.
+74,S70,Closing,Discussion,49,,,
+75,S71,Closing,Discussion,44,,,
+76,S72,Closing,Future Directions,40,,,
+77,S73,Closing,Conclusion,48,,,
+78,PUB01,Opening,1st Author Publications,13,,,
+79,S74,Closing,Thank you!,9,,,

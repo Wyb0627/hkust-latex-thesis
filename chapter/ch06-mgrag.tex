@@ -6,9 +6,9 @@ This chapter is based on \emph{MGRAG: Semantic Subgraph Matching and Graph-Aware
 \section{Multimodal Evidence and Query Requirements}
 \label{sec:mgrag:problem}
 
-Constructing graphs from task data removes the need for a predefined external knowledge graph, as explored in GORAG. AGRAG further studies how connected textual facts support answer generation. For multimodal question answering, the facts to extract can depend on the question, and connectivity alone leaves their semantic correspondence to the query unresolved. A passage may name a person, an image may show an action, and another passage may link that person to an event. To meet these requirements, we construct query-related graphs and match their paths to the relationships requested by the question.
+GORAG constructs task-related relationships for candidate-label retrieval, while AGRAG extends retrieval to connected textual facts and their source context. For multimodal question answering (QA), the facts to extract can depend on the question, and connectivity alone leaves their semantic correspondence to the query unresolved. A passage may name a person, an image may show an action, and another passage may link that person to an event. To meet these requirements, we construct query-related graphs and match their paths to the relationships requested by the question.
 
-This chapter considers a corpus $\mathcal D=\mathcal D_{\mathrm{txt}}\cup\mathcal D_{\mathrm{img}}$, comprising text documents $\mathcal D_{\mathrm{txt}}$ and images $\mathcal D_{\mathrm{img}}$, and a query $q$ that can contain text, an image, or both. A retrieval module selects evidence from the corpus, and a multimodal language model generates an answer using that evidence. The research question is how to construct and retrieve a query-relevant relational representation while controlling the cost of preparing and processing the context. The answer-generation task remains grounded in the original documents and images. The graph supplies an additional representation of their query-related content.
+This chapter considers a corpus $\mathcal D=\mathcal D_{\mathrm{txt}}\cup\mathcal D_{\mathrm{img}}$, comprising text documents $\mathcal D_{\mathrm{txt}}$ and images $\mathcal D_{\mathrm{img}}$, and a query $q$ that can contain text, an image, or both. A retrieval module selects evidence from the corpus, and a multimodal large language model (LLM) generates an answer using that evidence. The research question is how to construct and retrieve a query-relevant relational representation while controlling the cost of preparing and processing the context. The answer-generation task remains grounded in the original documents and images. The graph supplies an additional representation of their query-related content.
 
 The first challenge is extracting the right facts. A corpus-wide graph is constructed before the question is known, and its extraction prompt may omit a visual detail needed later. We instead include the query in extraction and incrementally construct an evidence graph from ranked chunks.
 
@@ -21,7 +21,7 @@ The second challenge is matching the relations requested by the query to those e
 \label{fig:mgrag:motivation}
 \end{figure}
 
-The third challenge is reducing repeated computation when processing retrieved evidence. Graph construction already sends evidence to a language model to extract entities and relations. Some of that content appears again when the matched graph and its source chunks are used for answering. Reusing the earlier key-value (KV) states can reduce repeated computation. Their suitability depends on the new query and context, so MGRAG selectively recomputes token states. It combines attention scores with topological features of the facts associated with those tokens. Structure thus enters both evidence selection and the subsequent use of the selected context.
+The third challenge is reducing repeated computation when processing retrieved evidence. Graph construction already sends evidence to an LLM to extract entities and relations. Some of that content appears again when the matched graph and its source chunks are used for answering. Reusing the earlier key-value (KV) states can reduce repeated computation. Their suitability depends on the new query and context, so MGRAG selectively recomputes token states. It combines attention scores with topological features of the facts associated with those tokens. Structure thus enters both evidence selection and the subsequent use of the selected context.
 
 \section{Framework and Evidence Representations}
 \label{sec:mgrag:overview}
@@ -267,7 +267,7 @@ The publication compares the policy with vLLM prefix caching~\cite{mgrag-kwon202
 \section{Computational Cost}
 \label{sec:mgrag:complexity}
 
-The published offline encoding cost is $O(|\mathcal C|d_{\mathrm{emb}}l_c^2)$, where $\mathcal C$ is the chunk collection, $d_{\mathrm{emb}}$ is the embedding dimension, and $l_c$ is the text chunk length. Using $k$ processed chunks, query-graph vertex and edge sets $\widehat{\mathcal V}$ and $\widehat{\mathcal E}$, evidence-graph sets $\mathcal V$ and $\mathcal E$, maximum path length $l_p$, and language-model hidden dimension $d_{\mathrm{LLM}}$, its reported online bound is
+The published offline encoding cost is $O(|\mathcal C|d_{\mathrm{emb}}l_c^2)$, where $\mathcal C$ is the chunk collection, $d_{\mathrm{emb}}$ is the embedding dimension, and $l_c$ is the text chunk length. Using $k$ processed chunks, query-graph vertex and edge sets $\widehat{\mathcal V}$ and $\widehat{\mathcal E}$, evidence-graph sets $\mathcal V$ and $\mathcal E$, maximum path length $l_p$, and LLM hidden dimension $d_{\mathrm{LLM}}$, its reported online bound is
 \begin{equation}
 \begin{split}
  O\bigl(&d_{\mathrm{emb}}kl_c^2
@@ -277,7 +277,7 @@ The published offline encoding cost is $O(|\mathcal C|d_{\mathrm{emb}}l_c^2)$, w
 \end{split}
 \label{eq:mgrag:complexity}
 \end{equation}
-Here $k$ is the number of processed chunks, $l_c$ their text token length, $l_p$ the path-length bound, $d_{\mathrm{emb}}$ and $d_{\mathrm{LLM}}$ are embedding and model hidden dimensions, and $|S_r|$ and $|q|$ are graph-sequence and query lengths. The sets $\widehat{\mathcal V},\widehat{\mathcal E}$ and $\mathcal V,\mathcal E$ contain query-graph and evidence-graph nodes and edges, respectively. The mapping-enumeration term is exponential in query-graph size. Query-specific construction and a bounded path length restrict the graphs processed in the evaluated setting. Module-level runtime measurements show where the computation is spent. In particular, graph construction calls the language model repeatedly, whereas matching operates on the extracted graph. Section~\ref{sec:mgrag:cost-results} reports these costs individually.
+Here $k$ is the number of processed chunks, $l_c$ their text token length, $l_p$ the path-length bound, $d_{\mathrm{emb}}$ and $d_{\mathrm{LLM}}$ are embedding and model hidden dimensions, and $|S_r|$ and $|q|$ are graph-sequence and query lengths. The sets $\widehat{\mathcal V},\widehat{\mathcal E}$ and $\mathcal V,\mathcal E$ contain query-graph and evidence-graph nodes and edges, respectively. The mapping-enumeration term is exponential in query-graph size. Query-specific construction and a bounded path length restrict the graphs processed in the evaluated setting. Module-level runtime measurements show where the computation is spent. In particular, graph construction calls the LLM repeatedly, whereas matching operates on the extracted graph. Section~\ref{sec:mgrag:cost-results} reports these costs individually.
 
 \section{Experimental Protocol}
 \label{sec:mgrag:protocol}
@@ -294,7 +294,7 @@ Four metrics characterize answers. Semantic similarity (SIM.) is the cosine simi
 
 The publication reports point estimates for these experiments.
 
-The complete-system baselines use different retrieval units. VanillaRAG returns dense-retrieved chunks, and R1-Searcher incorporates reinforcement learning into search and question answering. GraphRAG organizes its graph into communities and prepares summaries; LightRAG retrieves graph elements and neighborhoods through its selected search mode. HippoRAG2 adds passage nodes and uses Personalized PageRank for retrieval.
+The complete-system baselines use different retrieval units. VanillaRAG returns dense-retrieved chunks, and R1-Searcher incorporates reinforcement learning into search and QA. GraphRAG organizes its graph into communities and prepares summaries; LightRAG retrieves graph elements and neighborhoods through its selected search mode. HippoRAG2 adds passage nodes and uses Personalized PageRank for retrieval.
 
 Component substitutions evaluate graph construction, semantic matching, and cache policy within MGRAG. Inverse ablations add matching and recomputation to other retrieval systems.
 
@@ -332,11 +332,11 @@ The six-hop group contains 220 queries, whereas the three-hop group contains 2,3
 \section{Cache Quality and End-to-end Costs}
 \label{sec:mgrag:cost-results}
 
-Table~\ref{tab:mgrag:cache} preserves the MMQA cache-system comparison. MGRAG reports accuracy 0.7442 and total time 4.3 hours. The vLLM and CacheBlend variants paired with VanillaRAG report accuracies 0.6593 and 0.6601, with total time 4.5 hours for both. Paired with HippoRAG2, they report accuracies 0.6335 and 0.6267, with total times of 8.8 and 8.3 hours.
+Table~\ref{tab:mgrag:cache} preserves the MMQA cache-system comparison, including time to first token (TTFT). MGRAG reports accuracy 0.7442 and total time 4.3 hours. The vLLM and CacheBlend variants paired with VanillaRAG report accuracies 0.6593 and 0.6601, with total time 4.5 hours for both. Paired with HippoRAG2, they report accuracies 0.6335 and 0.6267, with total times of 8.8 and 8.3 hours.
 
 \input{chapter/tables/mgrag-cache}
 
-Time to first token (TTFT) gives a different view from total time. CacheBlend with VanillaRAG reports 3.1 seconds, while MGRAG and vLLM with VanillaRAG report 3.2 seconds. MGRAG combines the highest answer-quality values with a total time of 4.3 hours; CacheBlend with VanillaRAG has the shortest TTFT.
+TTFT gives a different view from total time. CacheBlend with VanillaRAG reports 3.1 seconds, while MGRAG and vLLM with VanillaRAG report 3.2 seconds. MGRAG combines the highest answer-quality values with a total time of 4.3 hours; CacheBlend with VanillaRAG has the shortest TTFT.
 
 The inverse-ablation table also measures quality when graph-aware recomputation is added after path matching. Within the HippoRAG2 composition, accuracy changes from 0.7372 with path matching to 0.7442 with both components, while the total time changes from 4.1 to 4.3 hours. Selective recomputation improves answer quality in this composition with an increase in total time.
 
@@ -400,4 +400,4 @@ MGRAG obtains the highest values across the seven datasets' four answer metrics.
 
 Caption omissions and extraction errors can exclude relevant facts before matching. An accepted match ends construction, so an incorrect correspondence can prevent examination of later chunks. The construction and path-length caps further restrict the search.
 
-MGRAG makes the query part of graph construction and matches its requirements to semantic paths across multimodal evidence. The same graph guides which cached token states are recomputed for answering. The next chapter discusses the progression from existing knowledge graphs and supervised representation learning to task-related graph retrieval, connected evidence selection, and query-aware multimodal reasoning.
+MGRAG makes the query part of graph construction and matches its requirements to semantic paths across multimodal evidence. The same graph guides which cached token states are recomputed for answering. The next chapter discusses how structure progresses from enriching inputs with existing knowledge graphs (KGs) to organizing task-related relationships, selecting connected evidence, and matching multimodal paths to a query.

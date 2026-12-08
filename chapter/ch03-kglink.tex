@@ -6,12 +6,12 @@
 \chapter{Knowledge-enriched Table Understanding with KGLink}
 \label{ch:kglink}
 
-This chapter is based on the published paper \emph{KGLink: A Column Type Annotation Method that Combines Knowledge Graph and Pre-Trained Language Model}~\cite{kglink-publication}. We begin our study of structural augmentation by investigating how an existing knowledge graph can supply information missing from a table. We propose KGLink to select candidate types and graph-derived feature sequences, then learn their correspondence to annotation labels through a contextual representation objective.
+This chapter is based on the published paper \emph{KGLink: A Column Type Annotation Method that Combines Knowledge Graph and Pre-Trained Language Model}~\cite{kglink-publication}. We begin our study of structural augmentation by investigating how an existing knowledge graph (KG) can supply information missing from a table. We propose KGLink to select candidate types and graph-derived feature sequences, then learn their correspondence to annotation labels through a contextual representation objective.
 
 \section{Motivation and Task}
 \label{sec:kglink:motivation}
 
-A table may contain too little context to determine a column type. For example, names of cricket players accompanied by birth and death dates do not reveal their occupation. Linking those names to a knowledge graph can supply occupation and sport relations that are absent from the table.
+A table may contain too little context to determine a column type. For example, names of cricket players accompanied by birth and death dates do not reveal their occupation. Linking those names to a KG can supply occupation and sport relations that are absent from the table.
 
 External knowledge introduces a second difficulty. The type expected by an annotation dataset need not coincide with a type attached to an entity in the graph. A column of basketball players can plausibly be described as \emph{Basketball player}, \emph{Athlete}, or \emph{Name}. An annotation benchmark may use only the last of these labels. A factually relevant graph type alone may therefore leave the required output label ambiguous. The model must learn which description the task expects. KGLink refers to this mismatch as the type granularity gap. The gap includes cases where the desired dataset label does not occupy a convenient ancestor position in the retrieved graph's type hierarchy.
 
@@ -38,7 +38,7 @@ We evaluate single-label column annotation on SemTab and modified VizNet. The en
 \section{Problem Formulation and Framework}
 \label{sec:kglink:problem}
 
-Let $T$ be a table with row set $R$ and column set $C$. A cell mention $m_c^r$ is the content of row $r$ and column $c$. The task assigns a label $l_c$ from the dataset's type set $D$ to each target column. All columns in the same table can contribute context to that decision. The external knowledge graph supplies entity labels and their one-hop relations. During training, column labels supervise both classification and the auxiliary representation task. During evaluation, those labels are absent from the model input.
+Let $T$ be a table with row set $R$ and column set $C$. A cell mention $m_c^r$ is the content of row $r$ and column $c$. The task assigns a label $l_c$ from the dataset's type set $D$ to each target column. All columns in the same table can contribute context to that decision. The external KG supplies entity labels and their one-hop relations. During training, column labels supervise both classification and the auxiliary representation task. During evaluation, those labels are absent from the model input.
 
 KGLink has a graph-processing stage followed by a language-model stage. The graph stage retrieves candidate entities for cell mentions, filters these entities using connections between columns, ranks rows by their linkage quality, and derives candidate types from the remaining entities' neighborhoods. It also constructs a feature sequence for each target column. The language-model stage serializes the processed table, encodes the table and feature sequences, combines the resulting representations, and predicts the column labels. A second training input contains the true type labels and provides contextual supervision for representations generated from masked type positions.
 
@@ -90,7 +90,7 @@ Here $\widehat E_{m_{c_1}^r}$ is the filtered candidate set for the mention in r
 
 Figure~\ref{fig:kglink:overlap} uses \emph{Rust} and \emph{Peter Steele}. A graph connection between an album candidate and the musician candidate supports their interpretation as the entities intended by the row. The role of the edge is to constrain which external facts are relevant to the table. KGLink subsequently associates each retained entity with an overlapping score that counts its neighborhood support from other columns. Entities with more such support contribute more to candidate-type selection.
 
-Filtering depends on both the initial entity candidates and the relations present in the knowledge graph. A missing relation can discard a useful candidate, while an incorrect candidate can survive through a matching contextual link. The encoder also receives the original table values and the separate feature sequence.
+Filtering depends on both the initial entity candidates and the relations present in the KG. A missing relation can discard a useful candidate, while an incorrect candidate can survive through a matching contextual link. The encoder also receives the original table values and the separate feature sequence.
 
 \begin{figure}[tbp]
 \centering
@@ -400,4 +400,4 @@ Removing either the masked representation task or KG information lowers the full
 
 KGLink's external evidence is limited to the entities and relations available through linking and neighborhood retrieval. Its supervised predictor learns the training label set, and the experiments use single-label annotation with bounded table inputs.
 
-To support tasks without a suitable knowledge graph or sufficient fine-tuning data, we next investigate constructing a graph from task examples and retrieving candidate labels for a large language model. Chapter~\ref{ch:gorag} develops this approach for dynamic few-shot classification.
+We next extend structural augmentation from selecting descriptions in an existing KG to constructing relationships from task examples. These relationships connect query keywords to candidate labels for a large language model (LLM). Chapter~\ref{ch:gorag} develops this approach for dynamic few-shot classification.

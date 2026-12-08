@@ -1,0 +1,23 @@
+# PhD defense handoff · 27 November 2026
+
+`Yubo_Wang_PhD_Defense.pptx` is the only working deck. Edit it directly. The English speaker notes in PowerPoint are authoritative; `speaker_notes.md` is a reading copy. `Yubo_Wang_PhD_Defense_main.pdf` previews 79 main slides and excludes the 76 hidden backup slides. The defense date is **27 November 2026**.
+
+## Story and evidence
+
+- Slide 9 is an editable timeline. KGLink reuses an existing structure, GORAG builds one for the task, and AGRAG and MGRAG both build for the current query. Summarization is the running result example for AGRAG, which assembles a query-specific evidence subgraph from a shared corpus graph. MGRAG uses the multimodal query to guide fact extraction from text and images. The publication years label milestones rather than elapsed time.
+- The author's slide 9 narration is the voice reference for the main talk. Keep its wording and introduce each method through the problem, the knowledge structure it uses, and what that structure gives the LLM. Keep the transitions tied to the next slide's question.
+- The 79 main notes form a read-aloud script of about 6,700 words. Slide 29 follows the author's approach of explaining the intuition in everyday words before going through the graph on the slide. Use spoken transitions to explain why the next step follows. Keep each slide's main point complete and let useful explanations take the space they need. Slide 9 retains the author's wording. The native notes use 12 pt Calibri with a 150% normal-view notes zoom, matching Yushi's deck.
+- The motivation slides follow the original papers. KGLink contrasts missing table context and input limits with the KG type granularity gap and missing matches on slides 13–15. GORAG covers growing label sets, few examples, long prompts, and the need to weigh clues, retrieve for the current text, and update the graph. AGRAG covers unreliable entity extraction, connections lost when only passages reach the model, and evidence omitted by short paths. MGRAG covers query-aware extraction, matching meaning across several links, and using event structure to guide cache updates.
+- Use each diagram to explain the decision made on that slide. The Michael Jordan contrast belongs on slide 17. AGRAG introduces the connected facts on slide 41, then points to blood vessels and lymph nodes in the highlighted graph on slide 42 and the expansion diagram on slide 48. Main slides explain what is selected and why. Setup details and parameter values are available in the thesis and the existing backup notes.
+- Titles mark the current section. Slides 2–8 are the Background, with RAG and KG subheadings. Each study starts with its name and then uses recurring labels for Motivation, Methodology, and Experiments. Discussion follows the four studies.
+- Jiawei's slides 9, 15, 41 and 67 informed the design. Use one strong visual to organize the story and give a concrete takeaway beside dense evidence. The deck keeps Yushi's separation between setup, results, and method details.
+- The original main-result tables are on slides 23 (KGLink Table I), 37 (GORAG Table 2), 52 (AGRAG Table III), and 69 (MGRAG Table 4). They omit the paper captions. MGRAG's table is split by dataset and repeats the original header. GORAG's table is an unretouched source crop, including the printed “03139” cell. Do not infer a correction from the image.
+- The paper overview figures are on slides 15, 28, 43 and 59. Native chart colors on slides 36, 38 and 51 distinguish methods; the two line charts also use different markers and line styles. Their data are unchanged.
+- `source_map.csv` maps each slide to the thesis and figure assets, including the paper PDFs for the result tables. It also contains the source and timing information previously displayed below the spoken notes. CIKM 2025 is listed only in the publication list.
+
+## Rehearsal
+
+- The backup index links to the five formula slides. Slide 151 (B72) covers KGLink’s training objectives, 152 (B73) covers GORAG’s edge cost and candidate set, 153 (B74) covers AGRAG’s MCMI score and expansion rule, 154 (B75) covers MGRAG’s path matching, and 155 (B76) covers MGRAG’s cache score. Slide 106 (B27) explains the scope of AGRAG’s initial-tree guarantee. “Q&A reference” lines in the methodology notes are navigation cues for the presenter.
+
+- The plan is **58 minutes of speaking and 2 minutes of buffer**. `timing_rehearsal.csv` has the slide estimates and time to point at the figures.
+- Rehearsal checkpoints, measured from the start, are the ends of slides 11 (7:40), 25 (17:55), 40 (28:25), 55 (39:55), 72 (53:40), and 79 (58:00). A timed rehearsal and a full PowerPoint slideshow review are still pending.

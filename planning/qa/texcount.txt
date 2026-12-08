@@ -10,7 +10,7 @@ Number of math displayed: 0
 
 Included file: ./chapter/front-abstract.tex
 Encoding: ascii
-Words in text: 213
+Words in text: 278
 Words in headers: 0
 Words outside text (captions, etc.): 0
 Number of headers: 0
@@ -30,7 +30,7 @@ Number of math displayed: 0
 
 Included file: ./chapter/ch01-introduction.tex
 Encoding: ascii
-Words in text: 2190
+Words in text: 2212
 Words in headers: 54
 Words outside text (captions, etc.): 28
 Number of headers: 13
@@ -40,57 +40,57 @@ Number of math displayed: 0
 
 Included file: ./chapter/ch02-background.tex
 Encoding: ascii
-Words in text: 4264
+Words in text: 4289
 Words in headers: 57
 Words outside text (captions, etc.): 83
 Number of headers: 13
 Number of floats/tables/figures: 3
-Number of math inlines: 10
+Number of math inlines: 15
 Number of math displayed: 1
 
 Included file: ./chapter/ch03-kglink.tex
 Encoding: utf8
-Words in text: 3256
+Words in text: 3431
 Words in headers: 88
-Words outside text (captions, etc.): 234
+Words outside text (captions, etc.): 259
 Number of headers: 22
 Number of floats/tables/figures: 11
-Number of math inlines: 43
+Number of math inlines: 89
 Number of math displayed: 9
 
 Included file: ./chapter/ch04-gorag.tex
 Encoding: ascii
-Words in text: 3017
+Words in text: 3169
 Words in headers: 73
 Words outside text (captions, etc.): 129
 Number of headers: 19
 Number of floats/tables/figures: 5
-Number of math inlines: 41
+Number of math inlines: 78
 Number of math displayed: 8
 
 Included file: ./chapter/ch05-agrag.tex
 Encoding: utf8
-Words in text: 3384
+Words in text: 3705
 Words in headers: 90
 Words outside text (captions, etc.): 85
 Number of headers: 21
 Number of floats/tables/figures: 3
-Number of math inlines: 56
+Number of math inlines: 134
 Number of math displayed: 17
 
 Included file: ./chapter/ch06-mgrag.tex
 Encoding: ascii
-Words in text: 4352
+Words in text: 4640
 Words in headers: 116
 Words outside text (captions, etc.): 116
 Number of headers: 30
 Number of floats/tables/figures: 5
-Number of math inlines: 89
+Number of math inlines: 165
 Number of math displayed: 12
 
 Included file: ./chapter/ch07-discussion.tex
 Encoding: ascii
-Words in text: 1282
+Words in text: 1263
 Words in headers: 31
 Words outside text (captions, etc.): 47
 Number of headers: 7
@@ -100,7 +100,7 @@ Number of math displayed: 0
 
 Included file: ./chapter/ch08-conclusion.tex
 Encoding: ascii
-Words in text: 531
+Words in text: 526
 Words in headers: 20
 Words outside text (captions, etc.): 0
 Number of headers: 6
@@ -312,10 +312,10 @@ Included file: ./chapter/tables/mgrag-ablation.tex
 Encoding: ascii
 Words in text: 47
 Words in headers: 0
-Words outside text (captions, etc.): 14
+Words outside text (captions, etc.): 21
 Number of headers: 0
 Number of floats/tables/figures: 0
-Number of math inlines: 1
+Number of math inlines: 2
 Number of math displayed: 0
 
 Included file: ./chapter/tables/mgrag-inverse.tex
@@ -330,27 +330,27 @@ Number of math displayed: 0
 
 Sum of files: main.tex
 File(s) total: main.tex
-Words in text: 23629
+Words in text: 24653
 Words in headers: 530
-Words outside text (captions, etc.): 1413
+Words outside text (captions, etc.): 1445
 Number of headers: 132
 Number of floats/tables/figures: 61
-Number of math inlines: 240
+Number of math inlines: 483
 Number of math displayed: 47
 Files: 33
 Subcounts:
   text+headers+captions (#headers/#floats/#inlines/#displayed)
   0+1+0 (1/0/0/0) File: main.tex
-  213+0+0 (0/0/0/0) Included file: ./chapter/front-abstract.tex
+  278+0+0 (0/0/0/0) Included file: ./chapter/front-abstract.tex
   73+0+0 (0/0/0/0) Included file: ./chapter/front-acknowledgements.tex
-  2190+54+28 (13/2/0/0) Included file: ./chapter/ch01-introduction.tex
-  4264+57+83 (13/3/10/1) Included file: ./chapter/ch02-background.tex
-  3256+88+234 (22/11/43/9) Included file: ./chapter/ch03-kglink.tex
-  3017+73+129 (19/5/41/8) Included file: ./chapter/ch04-gorag.tex
-  3384+90+85 (21/3/56/17) Included file: ./chapter/ch05-agrag.tex
-  4352+116+116 (30/5/89/12) Included file: ./chapter/ch06-mgrag.tex
-  1282+31+47 (7/2/0/0) Included file: ./chapter/ch07-discussion.tex
-  531+20+0 (6/0/0/0) Included file: ./chapter/ch08-conclusion.tex
+  2212+54+28 (13/2/0/0) Included file: ./chapter/ch01-introduction.tex
+  4289+57+83 (13/3/15/1) Included file: ./chapter/ch02-background.tex
+  3431+88+259 (22/11/89/9) Included file: ./chapter/ch03-kglink.tex
+  3169+73+129 (19/5/78/8) Included file: ./chapter/ch04-gorag.tex
+  3705+90+85 (21/3/134/17) Included file: ./chapter/ch05-agrag.tex
+  4640+116+116 (30/5/165/12) Included file: ./chapter/ch06-mgrag.tex
+  1263+31+47 (7/2/0/0) Included file: ./chapter/ch07-discussion.tex
+  526+20+0 (6/0/0/0) Included file: ./chapter/ch08-conclusion.tex
   0+0+26 (0/1/0/0) Included file: ./chapter/tables/gorag-dataset-table.tex
   0+0+150 (0/6/0/0) Included file: ./chapter/tables/gorag-main-tables.tex
   0+0+7 (0/1/0/0) Included file: ./chapter/tables/gorag-ablation-table.tex
@@ -371,6 +371,6 @@ Subcounts:
   104+0+32 (0/0/0/0) Included file: ./chapter/tables/mgrag-hops.tex
   65+0+30 (0/0/0/0) Included file: ./chapter/tables/mgrag-cache.tex
   99+0+44 (0/0/0/0) Included file: ./chapter/tables/mgrag-breakdown.tex
-  47+0+14 (0/0/1/0) Included file: ./chapter/tables/mgrag-ablation.tex
+  47+0+21 (0/0/2/0) Included file: ./chapter/tables/mgrag-ablation.tex
   0+0+26 (0/1/0/0) Included file: ./chapter/tables/mgrag-inverse.tex
 

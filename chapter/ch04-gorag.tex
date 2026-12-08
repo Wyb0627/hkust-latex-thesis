@@ -3,12 +3,12 @@
 \chapter{Adaptive Graph Retrieval for Dynamic Classification with GORAG}
 \label{ch:gorag}
 
-This chapter is based on \emph{GORAG: Graph-based Online Retrieval Augmented Generation for Dynamic Few-shot Social Media Text Classification}, published in the Proceedings of the ACM Web Conference 2026~\cite{gorag-paper}. We propose GORAG to construct and maintain a weighted graph of keyword--label associations from task data. Connected retrieval selects candidate labels for a large language model, and online insertion adds unseen terms after classification.
+This chapter is based on \emph{GORAG: Graph-based Online Retrieval Augmented Generation for Dynamic Few-shot Social Media Text Classification}, published in the Proceedings of the ACM Web Conference 2026~\cite{gorag-paper}. We propose GORAG to construct and maintain a weighted graph of keyword--label associations from task data. Connected retrieval selects candidate labels for a large language model (LLM), and online insertion adds unseen terms after classification.
 
 \section{Dynamic Few-shot Classification}
 \label{sec:gorag:task}
 
-KGLink uses an existing knowledge graph to enrich representations through supervised fine-tuning. For applications without a suitable graph or sufficient training data, we instead build a graph from the task's own examples and use a large language model for prediction. Retrieved labels and descriptions supply context, allowing new information to be incorporated without parameter fine-tuning. We study this approach in dynamic few-shot classification, where the target categories evolve as new examples arrive.
+KGLink selects descriptions from an existing knowledge graph (KG) to complement a table's context. We next construct the relationships used for retrieval from the task's own examples. A graph connects keywords to labels, allowing the system to retrieve candidate categories and their descriptions for an LLM. We study this approach in dynamic few-shot classification, where the target categories and observed vocabulary evolve as new examples arrive.
 
 Dynamic classification must distinguish new categories from those introduced earlier. For example, an abuse classifier may initially recognize threatening language and later add identity insults. With few examples per class, the system must recognize the new category while retaining access to earlier labels.
 
@@ -41,7 +41,7 @@ Here $\mathcal Y^r$ is the union of the label sets $\mathcal Y_{\mathrm{new}}^i$
 
 Support texts carry supplied labels. Query texts become visible as the system processes them, and their predictions can be used for subsequent index updates. Corpus statistics used in keyword scoring refer to training and query texts seen so far. The online association nevertheless inherits prediction errors when the classifier chooses an incorrect label.
 
-Semantic label names supply another source of information. Where names are available, GORAG uses a language model to generate representative descriptions or keywords for labels. These descriptions enter the classification context, and label-derived keywords can support graph initialization. The zero-shot experiment later in this chapter uses this source without any labeled examples.
+Semantic label names supply another source of information. Where names are available, GORAG uses an LLM to generate representative descriptions or keywords for labels. These descriptions enter the classification context, and label-derived keywords can support graph initialization. The zero-shot experiment later in this chapter uses this source without any labeled examples.
 
 \section{Weighted Graph Indexing}
 \label{sec:gorag:indexing}
@@ -117,7 +117,7 @@ This terminal-connecting objective is related to the Steiner tree problem. In th
 \subsection{Tree and auxiliary-graph operations}
 \label{sec:gorag:algorithm}
 
-GORAG uses a greedy terminal-connecting procedure based on Mehlhorn's algorithm~\cite{gorag-mehlhorn1988faster}. The mapped keywords serve as terminals. An auxiliary graph $H$ represents connections between terminals, with edge weights given by path costs. A minimum spanning tree of $H$ selects a collection of terminal connections. Expanding these connections into their underlying paths produces the graph structure used for candidate selection. The language model then receives the labels encountered in this structure.
+GORAG uses a greedy terminal-connecting procedure based on Mehlhorn's algorithm~\cite{gorag-mehlhorn1988faster}. The mapped keywords serve as terminals. An auxiliary graph $H$ represents connections between terminals, with edge weights given by path costs. A minimum spanning tree of $H$ selects a collection of terminal connections. Expanding these connections into their underlying paths produces the graph structure used for candidate selection. The LLM then receives the labels encountered in this structure.
 
 Once the expanded structure $S_t^r$ is obtained, the candidate set is
 \begin{equation}
@@ -134,7 +134,7 @@ GORAG constructs a classification input by concatenating the query text, extract
 c_t=\operatorname{Concat}\left(t,\mathcal{K}^t,\widehat{\mathcal{Y}}_t^r,\mathcal{K}_{\widehat{\mathcal{Y}}_t^r}\right).
 \label{eq:gorag:context}
 \end{equation}
-Here $c_t$ concatenates query $t$, its keywords $\mathcal K^t$, candidate labels $\widehat{\mathcal Y}_t^r$, and their representative information $\mathcal K_{\widehat{\mathcal Y}_t^r}$. A language model applies the classification instruction $p_{\mathrm{classify}}$ to this input and produces the predicted label $y_t^*$. The graph narrows and describes the alternatives; the language model performs the final text classification.
+Here $c_t$ concatenates query $t$, its keywords $\mathcal K^t$, candidate labels $\widehat{\mathcal Y}_t^r$, and their representative information $\mathcal K_{\widehat{\mathcal Y}_t^r}$. An LLM applies the classification instruction $p_{\mathrm{classify}}$ to this input and produces the predicted label $y_t^*$. The graph narrows and describes the alternatives; the LLM performs the final text classification.
 
 After the prediction, each keyword in $\mathcal{V}_{\mathrm{notexist}}^t$ is inserted into the graph and connected to the predicted label $y_t^*$. The update can be written as
 \begin{align}
@@ -142,7 +142,7 @@ After the prediction, each keyword in $\mathcal{V}_{\mathrm{notexist}}^t$ is ins
 \mathcal{E}^r&\leftarrow\mathcal{E}^r\cup\{(v,y_t^*):v\in\mathcal{V}_{\mathrm{notexist}}^t\}.
 \label{eq:gorag:update}
 \end{align}
-Here $\mathcal V^r$ and $\mathcal E^r$ are the current node and edge sets, $\mathcal V_{\mathrm{notexist}}^t$ contains the query keywords absent from the index, and $y_t^*$ is the predicted label. New associations receive weights through the reported weighting mechanism. Later queries can then map terms that were previously absent from the index. The update changes the retrieval source without fine-tuning the language model's parameters.
+Here $\mathcal V^r$ and $\mathcal E^r$ are the current node and edge sets, $\mathcal V_{\mathrm{notexist}}^t$ contains the query keywords absent from the index, and $y_t^*$ is the predicted label. New associations receive weights through the reported weighting mechanism. Later queries can then map terms that were previously absent from the index. The update changes the retrieval source without fine-tuning the LLM's parameters.
 
 The prediction precedes insertion, so a new keyword's association can affect later queries but not the prediction that created it. Incorrect predicted labels can propagate through those associations. The offline ablation suppresses online expansion, measuring its contribution relative to an index that receives no such query-dependent additions.
 
@@ -154,7 +154,7 @@ The graph separates work performed at a label update from work performed for eac
 O\!\left(|\mathcal{Y}^r||\mathcal{Y}^{r-1}|+|\mathcal{V}_{\mathrm{new}}^r||\mathcal{D}^r|\right).
 \label{eq:gorag:constructioncost}
 \end{equation}
-The two terms count label merging and keyword--text processing. Language-model token costs additionally depend on prompt and output lengths and are measured in the token study.
+The two terms count label merging and keyword--text processing. LLM token costs additionally depend on prompt and output lengths and are measured in the token study.
 
 Each query maps its keywords to the index, retrieves a connecting structure, and constructs a classification prompt. New terms are inserted after prediction, so the index can grow within a round. The prompt contains only the labels selected for the current query.
 
@@ -169,7 +169,7 @@ The four-round split introduces 13 labels across CAD's rounds, 133 across WOS, a
 
 The label counts in Table~\ref{tab:gorag:dataset} describe labels introduced in each round. The classifier operates over their cumulative union. Thus the second WOS round adds 53 labels to the 32 labels already introduced, rather than replacing the earlier set by a new 53-label task. This distinction matters when relating the dataset statistics to the size of the classification instruction and to the graph state retained from earlier rounds.
 
-The main few-shot study uses 1, 5, and 10 labeled examples per class. CAD and WOS RAG experiments use Qwen2.5-7B, while IFS-Rel uses GPT-4o. The source reports an Intel Xeon Gold 5220R CPU at 2.20GHz and a single NVIDIA A100-SXM4-40GB GPU for the experiments. IFS-Rel inference uses the GPT-4o service.
+The main few-shot study uses 1, 5, and 10 labeled examples per class. CAD and WOS retrieval-augmented generation (RAG) experiments use Qwen2.5-7B, while IFS-Rel uses GPT-4o. The source reports an Intel Xeon Gold 5220R CPU at 2.20GHz and a single NVIDIA A100-SXM4-40GB GPU for the experiments. IFS-Rel inference uses the GPT-4o service.
 
 Classification accuracy requires an exact match between the model output and the ground-truth label name or number. An output that cannot be matched to the required class is not counted as correct.
 
@@ -240,7 +240,7 @@ The original runtime study compares total time on WOS and CAD under the one-shot
 \section{Zero-shot and Round Generalization}
 \label{sec:gorag:generalization}
 
-The zero-shot IFS-Rel experiment supplies label names and language-model-generated descriptions without annotated support texts. GORAG extracts keywords from these descriptions to initialize its graph. The experiment consequently tests whether description-derived associations can support candidate selection and subsequent classification.
+The zero-shot IFS-Rel experiment supplies label names and LLM-generated descriptions without annotated support texts. GORAG extracts keywords from these descriptions to initialize its graph. The experiment consequently tests whether description-derived associations can support candidate selection and subsequent classification.
 
 \input{chapter/tables/gorag-zero-table.tex}
 
@@ -277,10 +277,10 @@ The insult label connects more than one highlighted query term. Other keyword ne
 \section{Discussion and Chapter Summary}
 \label{sec:gorag:discussion}
 
-We proposed GORAG for dynamic few-shot classification. Weighted keyword--label connections determine the candidate set for each query, and the language model classifies the original text using those labels and their descriptions.
+We proposed GORAG for dynamic few-shot classification. Weighted keyword--label connections determine the candidate set for each query, and the LLM classifies the original text using those labels and their descriptions.
 
 Disabling online insertion lowers accuracy, showing the contribution of expanding the index beyond the support sample. Because these additions carry predicted labels, the method couples current classification with the evidence available to later queries.
 
 Keyword extraction restricts the query terms available as retrieval terminals. Sparse support data and limited label descriptions constrain initial graph coverage.
 
-GORAG constructs and updates task-related knowledge without requiring a predefined external graph or model fine-tuning. This supports classification as labels and vocabulary evolve. For question answering and generation, the output requires facts and explanations beyond a candidate label set. The following chapters investigate two extensions of task-related graph retrieval. Chapter~\ref{ch:agrag} studies connected textual evidence and answer coverage, while Chapter~\ref{ch:mgrag} studies query-aware construction and semantic matching across text and images.
+GORAG constructs and updates keyword--label relationships that guide retrieval as labels and vocabulary evolve. The next step broadens the retrieval target from candidate categories to the facts, connections, and context needed for question answering (QA) and generation. Chapter~\ref{ch:agrag} studies connected textual evidence and answer coverage, while Chapter~\ref{ch:mgrag} studies query-aware construction and semantic matching across text and images.
