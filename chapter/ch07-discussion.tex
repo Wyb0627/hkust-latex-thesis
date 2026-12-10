@@ -73,7 +73,21 @@ The assessment rule follows the output being evaluated. GORAG's accuracy require
 
 The AGRAG ablations show why coverage and faithfulness must be considered together. Without hybrid passages, the generator can produce supported claims while omitting required information. Graph connectivity helps organize facts, while passages preserve context that extraction or subgraph selection can omit.
 
-MGRAG separates evidence retrieval from reuse of its computation. Cache comparisons measure combined retrieval and serving choices. Inverse ablations test additions within one retrieval pipeline, where improved answer quality can require extra runtime.
+MGRAG separates evidence retrieval from reuse of its computation. Controlled ablations quantify how much its graph-matching step contributes to answer quality. Table~\ref{tab:discussion:mgrag-matching} compares full MGRAG with the variant without graph matching on MMQA (from Table~\ref{tab:mgrag:ablation}). Without graph matching, MGRAG builds the query-specific graph from a fixed $k=5$ ranked chunks and skips both path checking and early stopping. Removing graph matching drops MMQA accuracy from 0.7442 to 0.7260, semantic similarity from 0.8533 to 0.8362, ROUGE-L from 0.6763 to 0.6657, and BLEU-1 from 0.7215 to 0.5774. Runtime also increases slightly from 4.3 to 4.4 hours. With matching enabled, MGRAG stops VLM extraction as soon as all query relations are matched, whereas the no-matching variant always processes all five chunks. Adding path-based semantic matching to other pipelines confirms this benefit (Table~\ref{tab:mgrag:inverse}). On MMQA, it raises HippoRAG2 accuracy from 0.6335 to 0.7372 while cutting runtime from 7.5 to 4.1 hours, and it raises VanillaRAG accuracy from 0.7053 to 0.7175. Cache comparisons separately test combined retrieval and serving choices, where selective KV recomputation trades a small time cost for higher accuracy.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Effect of path-based semantic graph matching in MGRAG on MMQA with Qwen2.5-VL-7B-Instruct (values from Table~\ref{tab:mgrag:ablation}).}
+\label{tab:discussion:mgrag-matching}
+\begin{tabular}{lrrrrr}
+\toprule
+Variant & SIM. & ACC. & ROG. & BLEU & Time\\
+\midrule
+MGRAG without graph matching ($k=5$) & 0.8362 & 0.7260 & 0.6657 & 0.5774 & 4.4 h\\
+Full MGRAG (with graph matching) & \textbf{0.8533} & \textbf{0.7442} & \textbf{0.6763} & \textbf{0.7215} & \textbf{4.3 h}\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 Graph preparation and query processing contribute to total cost in different ways. KGLink reports preprocessing and model-processing costs for annotation. GORAG measures the resource demands of its evolving index and retrieval. AGRAG separates corpus indexing from querying. MGRAG reports construction, matching, answer-generation, and end-to-end costs.
 
@@ -91,14 +105,23 @@ A useful structure must preserve the relationships needed for the task. Connecti
 \label{sec:discussion:unit}
 Errors propagate differently depending on where structure enters the pipeline. An incorrect KGLink entity link changes the descriptions offered to the encoder for a table. In GORAG, an incorrect predicted label can become an association available to later queries. AGRAG reuses a corpus graph, so an extracted relation can influence several query-specific selections. MGRAG constructs a new graph for each query, but a mistaken accepted match can end construction before later chunks are examined.
 
+GORAG illustrates both how incremental graph updates solve evolving-data demands and why update errors must be controlled. Instead of rebuilding the index from scratch or fine-tuning the LLM when data change, GORAG handles updates at two levels. First, when a new round introduces unseen classes with a few labeled examples, GORAG builds a small round graph and merges shared keyword nodes and cross-round label bridges into the existing index (Section~\ref{sec:gorag:indexing}). Second, after classifying each online query, GORAG inserts previously unseen query keywords and links them to the predicted label with weighted edges (Section~\ref{sec:gorag:online}). On one-shot WOS Round 4, these online updates raise accuracy from 0.2156 (offline graph) to 0.4210 while keeping the graph index compact (46.4 KB on IFS-Rel Round 1). However, because online updates rely on model predictions rather than verified gold labels, a wrong prediction writes a noisy keyword--label link into the graph that can affect later queries.
+
 Feedback can target these error sources directly. Entity disambiguation can revise cell links, online correction can revise inserted associations, source verification can check extracted relations, and matching diagnosis can inspect entity alignment and path choices. Chapter~\ref{ch:conclusion} develops these directions.
 
 \section{Limitations and Open Questions}
 \label{sec:discussion:limitations}
 KGLink's knowledge source is limited by external graph coverage, while its supervised predictor learns the label vocabulary represented in training. Its no-linkage analysis examines how the encoder performs when graph evidence is unavailable.
 
-Constructing a graph from task data shifts the coverage problem to the examples and sources supplied to the system. GORAG starts from sparse support data and can retain errors through prediction-derived updates. Longer streams and different patterns of label evolution remain open evaluation settings.
+Constructing a graph from task data shifts the coverage and maintenance problem to the examples and sources supplied to the system. GORAG addresses incremental additions of new classes and vocabulary efficiently through local node and edge insertion, yet it starts from sparse support data, retains errors from wrong predictions, and operates in an append-only manner. In broader document-level GraphRAG systems, source collections also undergo edits and deletions. Revising or removing a document can invalidate extracted triples, entity centrality or PageRank scores, and community summaries across multiple hops. How to retract stale facts, suppress accumulated noise, and refresh derived graph scores without costly full re-indexing remains a central open problem, which we return to in Section~\ref{sec:conclusion:future}.
 
-AGRAG and MGRAG rely on relation extraction, and MGRAG also uses captions to rank images. A useful fact must first survive these preparation steps before structural retrieval can select it. Improving extraction coverage and correcting stored relationships are therefore important for extending the methods to new corpora. Model-assessed QA results additionally depend on the evaluator and its assessment rules.
+More broadly, applying a GraphRAG system in practice faces two main challenges: speeding up graph algorithms and maintaining graph quality. Global GraphRAG pipelines call an LLM across the entire corpus to extract triples and summarize communities. On the 275k-item MMQA corpus, both GraphRAG and LightRAG ran for over three days and did not finish (Table~\ref{tab:mgrag:main}). MGRAG avoids full-corpus extraction by building small query-specific graphs with fewer than 20 entities on average. Even so, online VLM extraction remains its main bottleneck, taking 193.0 of 248.1 end-to-end minutes on MMQA and 525.7 of 808.7 minutes on Recipe (Table~\ref{tab:mgrag:breakdown}), while path matching has an exponential worst-case bound in query-graph size.
 
-AGRAG's 2-approximation statement concerns the cost of its initial terminal-connecting tree, and MGRAG's threshold condition concerns accepted path similarities.
+Deploying a GraphRAG system such as MGRAG efficiently therefore requires extra systems engineering beyond the retrieval algorithm itself:
+\begin{enumerate}
+\item \textbf{Coarse-to-fine filtering and early stopping.} Pre-indexing text chunks and batched image captions in FAISS limits VLM extraction to top-ranked candidates. Match-triggered early stopping then halts VLM calls as soon as all query relations are matched.
+\item \textbf{Graph-matching acceleration.} Capping path length ($l_p=3$), dropping low-similarity anchor pairs before VF2 search, and running candidate anchor checks in parallel across worker threads keep total matching time under two minutes per dataset.
+\item \textbf{Serving and KV-cache integration.} Connecting the graph module to a paged-attention engine (vLLM and LMCache) saves chunk KV states from graph construction in a fixed-size LRU cache. Tracking entity-to-token links lets MGRAG recompute only high-scoring tokens during answering, cutting MMQA serving time to 4.3 hours versus 8.8 hours for HippoRAG2 on vLLM.
+\end{enumerate}
+
+Even with these optimizations, maintaining graph quality remains hard. Missing details in image captions, VLM or LLM extraction mistakes, duplicate entity names, early stopping on wrong path matches in MGRAG, and unverified online links in GORAG can all hurt evidence quality before generation starts. Model-assessed QA scores also depend on the evaluator and its rules, while AGRAG's 2-approximation guarantee applies to its initial tree and MGRAG's $\theta$-bound applies to accepted path matches. These challenges in GraphRAG speed and long-term graph maintenance motivate the future directions in Section~\ref{sec:conclusion:future}.

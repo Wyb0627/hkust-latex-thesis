@@ -17,17 +17,28 @@ Our hyper-relational KG study examined how graph transformations preserve fact i
 
 \section{Future Directions}
 \label{sec:conclusion:future}
-\subsection{Feedback for structure maintenance}
-Future work can use feedback to maintain evidence structures. A retrieved relation may prove irrelevant, its source passage may be insufficient, or a prediction inserted into an index may later be corrected. These observations could guide which associations are retained, revised, or removed.
+\subsection{Feedback-driven graph updating and maintenance}
+\label{sec:conclusion:feedback}
+Keeping a graph accurate as data and tasks change is a core challenge for practical GraphRAG systems. Three problems make graph updates difficult today. First, real document collections change through edits and deletions, not just additions. GORAG appends new keyword--label links quickly, but editing or deleting a file in a corpus graph like AGRAG can make extracted facts, multi-hop influence scores, and community summaries outdated. Second, online updates based on model outputs, such as GORAG's predicted labels or LLM-extracted triples, can add wrong links that build up over time if old mistakes are never removed. Third, re-running LLM extraction and full-graph scoring after every document change is too slow and costly for live systems.
 
-Feedback timing determines which updates are possible. An online correction becomes available after the original prediction, and an answer assessment can guide only subsequent retrieval. Recording this timing and the feedback source would allow correction and retention policies to be evaluated under explicit supervision conditions.
+Future agents can use feedback on earlier answers to update the evidence they keep without retraining LLM weights, building on self-reflection methods such as Reflexion~\cite{lit-shinn2023reflexion}. When a user corrects an earlier answer, flags an unsupported claim, or picks a better source, the agent can trace the error back to the graph edges, candidate labels, or passages used for that answer. It can then raise the cost of misleading edges, remove false triples, split wrongly merged entities, or add a verified link from the correction so later questions avoid the same mistake. Recording when feedback arrives and where it comes from lets sequential tests check whether repeated updates reduce recurring errors over time.
+
+Future work on efficient graph updating and maintenance can also develop three practical mechanisms. First, linking every node and edge to its source chunk ID lets the system remove outdated facts immediately when a file is edited or deleted. Second, local update algorithms can refresh personalized PageRank, node centrality, and neighborhood summaries only in the affected part of the graph instead of rebuilding the whole index. Third, confidence-decay rules can gradually lower the weight of unused or contradicted edges and prune them, keeping long-running graphs clean and compact.
+
+\subsection{Adapting graphs to different users and domains}
+\label{sec:conclusion:adaptation}
+The same application often serves users with different needs or runs across different domains, even on the same document collection. For example, when searching a shared medical library, a doctor may look for links among symptoms, drug doses, and treatment outcomes. A biology researcher reading the same papers may instead look for links among genes, proteins, and experiment designs. Likewise, moving an application from Wikipedia articles to legal contracts, financial reports, or device manuals changes which entity types matter and which relation paths form valid answers.
+
+Using one fixed graph for every user mixes unrelated links and adds noise, whereas building a separate full graph per user repeats expensive LLM extraction. Future systems can instead pair a shared base graph with lightweight overlay graphs for different users or domains. The base graph stores shared entities and passage links, while each overlay adjusts edge weights, highlights preferred relation types, and saves useful paths from past queries. Using personalization benchmarks such as LaMP~\cite{lit-salemi2024lamp}, future work can compare a single shared graph against user- and domain-adapted graphs across multi-turn sessions.
 
 \subsection{Multimodal structure and provenance}
-Multimodal graph construction could retain a link from each extracted fact to its supporting text span or image region. Caption-based ranking and query-aware extraction both select visual information, and source links would make their omissions easier to identify.
+\label{sec:conclusion:provenance}
+Multimodal graph construction can keep a direct link from each extracted fact to its exact text span or image region, such as a bounding box. Caption-based ranking and query-aware extraction both compress visual details, and region links make missing visual clues much easier to find.
 
-Source links would help distinguish missing visual evidence from extraction, relation-representation, and path-search errors. They would also support checking whether an accepted path is grounded in the original source at the granularity required by the answer.
+Tracking exact text spans and image regions helps separate retrieval misses from extraction and path-matching mistakes. It also enables automatic quality checks that verify whether a matched path is truly supported by the original image and text before the LLM generates an answer.
 
-\subsection{Joint retrieval and context computation}
-Retrieval and context computation can be optimized jointly. Retrieved evidence determines input length, modality, and relationships; cache availability and recomputation policy determine processing cost. MGRAG uses graph features for one such decision.
+\subsection{GraphRAG acceleration and joint context computation}
+\label{sec:conclusion:acceleration}
+Deploying GraphRAG systems such as MGRAG at scale opens further research directions in both graph acceleration and LLM serving. On the graph side, repeated VLM and LLM extraction calls remain the main runtime bottleneck, while semantic path matching faces rapidly growing search spaces on dense graphs. Future work can train smaller, faster models for relation extraction, cache and reuse extracted subgraphs across similar queries instead of starting from scratch each time, and build GPU-parallel or index-guided matchers that prune path search early.
 
-Further work could compare evidence structures under a fixed serving budget, measuring answer quality alongside construction, matching, cache reuse, and generation costs. Keeping the query workload and hardware fixed would show which structures provide useful information at an acceptable processing cost.
+On the serving side, evidence retrieval and LLM context processing can be scheduled together under one time budget. Retrieved subgraphs decide prompt length, image count, and cross-chunk interactions, while KV-cache reuse and selective recomputation decide prefill latency. Jointly choosing how much compute to spend on reading extra chunks, expanding graph paths, and recomputing cached token states under fixed hardware will make GraphRAG systems both fast and accurate.

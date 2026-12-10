@@ -40,6 +40,10 @@ Our study of hyper-relational KGs examines which information is preserved when f
 
 \section{Research Questions}
 \label{sec:introduction:questions}
+All four studies in this thesis answer one shared question. Given a prediction or reasoning task, what evidence does the language model need, and how can a graph help the model find and use that evidence? Rather than standing as separate pieces, the four research questions follow a clear progression across graph sources and task scenarios.
+
+First, when a table lacks enough local context, we reuse an established external KG to supply missing entity types and descriptions (RQ1). Second, when a task introduces its own evolving categories that do not appear in a general external KG, we build a task-specific graph directly from labeled examples and update it online (RQ2). Third, when the task moves from choosing a class label to generating an answer or summary over text, a shortlist of labels is no longer enough. We therefore build a graph from the text corpus and use it to retrieve connected facts alongside their supporting passages (RQ3). Fourth, when evidence is spread across text and images, building one fixed graph in advance can miss visual details needed by a specific question. We therefore let each query guide multimodal graph construction, match query relations to multi-hop paths, and use the matched graph to speed up context processing (RQ4).
+
 \subsection{RQ1: External knowledge for table understanding}
 The first research question asks how graph-derived information and a pre-trained language model can be combined when a table lacks informative context and the graph's type vocabulary differs from the annotation task. The input consists of a table, an external KG, and labeled columns from the target task. The output is a semantic type for each target column.
 

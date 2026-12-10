@@ -282,17 +282,38 @@ Here $k$ is the number of processed chunks, $l_c$ their text token length, $l_p$
 \section{Experimental Protocol}
 \label{sec:mgrag:protocol}
 
-We evaluate MGRAG on MMQA~\cite{mgrag-talmor2021multimodalqa} and the Arxiv, Manual, Web, Wiki, Wit, and Recipe subsets of MRAMG-Bench~\cite{mgrag-yu2025mramg}. Table~\ref{tab:mgrag:datasets} preserves the published dataset statistics. MMQA includes textual and image queries. The six MRAMG subsets contain textual queries over multimodal corpora. Their query-hop ranges and corpus sizes differ, so results are reported by dataset.
+We evaluate MGRAG on MMQA~\cite{mgrag-talmor2021multimodalqa} and the Arxiv, Manual, Web, Wiki, Wit, and Recipe subsets of MRAMG-Bench~\cite{mgrag-yu2025mramg}. Table~\ref{tab:mgrag:datasets} preserves the published dataset statistics. Their query modalities, domain sources, hop ranges, and corpus sizes differ, so we describe each benchmark subset below and report results by dataset.
 
 \input{chapter/tables/mgrag-datasets}
+
+The original MMQA benchmark contains single-hop and multi-hop questions built over Wikipedia text passages (\texttt{TextQ}), structured tables (\texttt{TableQ}), and images (\texttt{ImageQ}), together with cross-modal questions that combine them. Because MGRAG operates on unstructured text and image collections, our data loader keeps the 951 development questions from the \texttt{TextQ} and \texttt{ImageQ} categories and excludes table-based questions. Each tested MMQA query consists of text alone or an image paired with text, searched against 218,285 text passages and 57,058 images (1--2 reasoning hops, averaging 1.5 hops).
+
+MRAMG-Bench covers six text-query subsets across three multimodal domains, with smaller corpora than MMQA but longer reasoning chains (up to 6 hops):
+\begin{itemize}
+\item \textbf{Web domain (\emph{Wiki}, \emph{Wit}, and \emph{Web}).} \emph{Wiki} (500 queries, 538 texts, 538 images, 2--5 hops) pairs encyclopedia articles with illustrative photos. \emph{Wit} (600 queries, 639 texts, 639 images, 2--4 hops) uses Wikipedia Image--Text entries where entity facts link closely to specific pictures. \emph{Web} (750 queries, 1,500 texts, 1,500 images, 2--3 hops) gathers general web pages with looser layout and noisier visual context.
+\item \textbf{Academic domain (\emph{Arxiv}).} \emph{Arxiv} (200 queries, 101 papers, 337 figures, 3--4 hops) tests scientific QA over research papers, where answering requires linking technical descriptions in the text with model diagrams, charts, and plots.
+\item \textbf{Lifestyle and procedural domain (\emph{Recipe} and \emph{Manual}).} \emph{Recipe} (2,360 queries, 1,528 cooking guides, 8,569 photos, 1--6 hops) tests multi-step cooking procedures paired with ingredient and preparation images. \emph{Manual} (390 queries, 40 long guidebooks, 2,607 diagrams, 2--6 hops, averaging 3.7 hops) tests sequential device operation and troubleshooting over illustrated instruction manuals.
+\end{itemize}
+
+Several example queries illustrate what these multimodal QA tasks ask the system to do:
+\begin{itemize}
+\item \emph{MMQA cross-modal and visual QA:} ``Which year was an Irandhir Santos film released when its poster shows people doing martial arts?'' (Figure~\ref{fig:mgrag:query-graph}, requiring poster inspection to identify \emph{The Assailant} and text lookup to find \emph{2009}), and ``When was the famous painting with two touching fingers completed?'' (identifying \emph{The Creation of Adam} visually and retrieving \emph{1512}).
+\item \emph{MRAMG academic QA (\emph{Arxiv}):} ``How does the cross-attention module combine the two encoder streams shown in the architecture diagram?'' (connecting components in a paper figure with equations and prose).
+\item \emph{MRAMG procedural QA (\emph{Recipe} and \emph{Manual}):} ``After the dough reaches the stage shown in the kneading photo, what baking temperature and time are required?'' or ``Which control-panel button resets the unit when the warning icon flashes?'' (linking a visual state or part diagram to subsequent instructions).
+\end{itemize}
 
 The shared generation backbone is Qwen2.5-VL-7B-Instruct~\cite{mgrag-bai2025qwen2}. The experiments run on an Intel Xeon Gold 5220R CPU at 2.20 GHz and one NVIDIA A100-SXM4 GPU with 40 GB memory. The retrieval amount is set to five, text chunks use 256 tokens, and overlap is 32 tokens. HippoRAG2 uses Contriever for dense passage retrieval~\cite{mgrag-izacardunsupervised}; the other reported embedding configurations use bge-base-en-v1.5. Similarity-based retrieval represents images through their captions.
 
 VanillaRAG is implemented with LangChain and FAISS~\cite{mgrag-douze2024faiss}. The GraphRAG implementation is nano-graphrag~\cite{mgrag-nanographrag}, and the remaining baseline systems use their released implementations. The protocol selects hybrid search for LightRAG and local search for GraphRAG. vLLM accelerates the tested baseline systems, while MGRAG uses its graph-aware cache procedure. Other baseline hyperparameters follow the implementations' defaults.
 
-Four metrics characterize answers. Semantic similarity (SIM.) is the cosine similarity between bge-base-en-v1.5 representations of generated and reference answers. Accuracy (ACC.) is the reported proportion of correct answers. ROUGE-L (ROG.) evaluates longest-common-subsequence overlap~\cite{mgrag-lin2004rouge}, and BLEU-1 evaluates modified unigram precision~\cite{mgrag-papineni2002bleu}. The paper uses the RAGAS evaluation framework~\cite{mgrag-es2024ragas}. The tables preserve its metric names and precision, including the label BLEU used for BLEU-1.
-
-The publication reports point estimates for these experiments.
+To evaluate each task consistently across generative models, MGRAG scores the generated text answer against the reference answer on all seven datasets using the RAGAS evaluation framework~\cite{mgrag-es2024ragas}. Note two differences from the original benchmark scripts. First, the original MMQA evaluation uses exact span match and token-level F1 for short extractive answers, whereas instruction-tuned VLMs produce full-sentence answers. Second, the original MRAMG-Bench evaluates interleaved text-and-image generation by scoring both text and inserted image placeholders (\texttt{<PIC>}), whereas our protocol evaluates multimodal-evidence QA and scores only the textual answer. Specifically, we report four complementary metrics:
+\begin{enumerate}
+\item \textbf{Accuracy (ACC.)} uses RAGAS model-based judgment to check whether the generated answer conveys the correct factual answer in the gold reference, reporting the fraction of correct predictions.
+\item \textbf{Semantic Similarity (SIM.)} computes the cosine similarity between \texttt{bge-base-en-v1.5} embeddings of the generated and reference answers, measuring meaning alignment even when wording differs.
+\item \textbf{ROUGE-L (ROG.)}~\cite{mgrag-lin2004rouge} measures longest-common-subsequence overlap between generated and reference texts.
+\item \textbf{BLEU-1} (labeled \texttt{BLEU} in the result tables)~\cite{mgrag-papineni2002bleu} measures modified unigram precision against the reference answer.
+\end{enumerate}
+The tables preserve the published metric names and decimal precision, and report point estimates for these experiments.
 
 The complete-system baselines use different retrieval units. VanillaRAG returns dense-retrieved chunks, and R1-Searcher incorporates reinforcement learning into search and QA. GraphRAG organizes its graph into communities and prepares summaries; LightRAG retrieves graph elements and neighborhoods through its selected search mode. HippoRAG2 adds passage nodes and uses Personalized PageRank for retrieval.
 
@@ -310,6 +331,17 @@ Table~\ref{tab:mgrag:main} reproduces the complete-system results. MGRAG has the
 The advantage over the strongest baseline varies by dataset and metric. On Wiki, accuracy is 0.7845 for MGRAG and 0.7800 for VanillaRAG, while their semantic similarities are 0.8838 and 0.8824. On Web, the corresponding accuracies are 0.5123 and 0.4703. On Recipe, MGRAG reports ROUGE-L of 0.4220 compared with 0.3714 for VanillaRAG.
 
 Several graph-based baselines score below VanillaRAG in this multimodal protocol. For example, on Manual, GraphRAG, LightRAG, and HippoRAG2 report accuracies of 0.1436, 0.4096, and 0.2641, compared with VanillaRAG's 0.5881.
+
+Beyond our controlled Qwen2.5-VL-7B-Instruct comparison, recent studies through December 2026 evaluate both RAG systems and no-retrieval models on these two benchmarks. On MultiModalQA, CogniVerse~\cite{lit-fang2026cogniverse} represents a current multimodal RAG state of the art. It decides when retrieval is needed and aligns multimodal features with a refined KG, reporting 82.7\% accuracy under its evaluation setup. Comparing RAG with no-retrieval baselines on MultiModalQA also shows the clear value of retrieved evidence. In CogniVerse's study, answering directly with BLIP-2~\cite{lit-li2023blip2} without retrieval reaches 65.2\% accuracy, 17.5 percentage points below the full RAG pipeline. Under our 951-question Qwen2.5-VL-7B-Instruct setup, MGRAG reaches 74.42\% (0.7442) compared with 70.53\% (0.7053) for VanillaRAG.
+
+On MRAMG-Bench, the benchmark authors' leaderboard~\cite{mgrag-yu2025mramg} pairs retrieved multimodal evidence with large closed-source models. In their results, Gemini 1.5 Pro~\cite{lit-gemini15} leads on \emph{Wiki}, \emph{Wit}, \emph{Manual}, and \emph{Recipe} (82.21 overall MLLM-judged score), DeepSeek-V3~\cite{lit-deepseekv3} leads on \emph{Web}, and Claude 3.5 Sonnet~\cite{lit-claude35sonnet} leads on \emph{Arxiv} (87.71 overall score). Among newer RAG methods, VIG-RL~\cite{lit-yu2026vigrl} uses reinforcement learning to decide when to search and where to place verified images. Recent closed-source LLMs, such as Qwen4-Max~\cite{lit-qwen4max2026} and DeepSeek-V4.1-Flash~\cite{lit-deepseekv42026}, can also answer many general-knowledge questions without retrieval by using knowledge stored in their parameters. However, when a question asks about a specific film poster in MMQA, a paper figure in \emph{Arxiv}, or a device diagram in \emph{Manual}, a model without retrieval cannot see the target image or document. RAG therefore remains necessary for questions grounded in a specific multimodal collection.
+
+Comparing these external scores directly with MGRAG in Table~\ref{tab:mgrag:main} requires care because three test conditions differ across studies:
+\begin{enumerate}
+\item \textbf{Test questions and supplied inputs.} MGRAG tests 951 \texttt{ImageQ} and \texttt{TextQ} development questions retrieved from the full 275k-item MMQA corpus. Other MMQA papers test the full question set (including \texttt{TableQ} and table--image questions) or supply gold context instead of retrieving from the full corpus.
+\item \textbf{Scoring rules and output formats.} Original MMQA papers score short answer spans with Exact Match and F1, and CogniVerse uses its own accuracy rule. Meanwhile, MRAMG-Bench's official leaderboard scores both generated text and inserted \texttt{<PIC>} images, whereas MGRAG scores text-only answers with RAGAS metrics.
+\item \textbf{Model size and access to web search.} Closed-source models such as Qwen4-Max and DeepSeek-V4.1-Flash are much larger than Qwen2.5-VL-7B-Instruct, and hosted APIs often enable live web search. With web search turned on, a model without local RAG can still look up Wikipedia or web pages online. A controlled retrieval comparison therefore fixes the model, test questions, local corpus, token budget, and scoring rule. It also turns web search off for no-retrieval baselines and reports search-enabled runs separately.
+\end{enumerate}
 
 \subsection{Construction and matching substitutions}
 
